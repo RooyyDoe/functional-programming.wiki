@@ -12,7 +12,7 @@ This day I started working on the new project. We got introduced by Rick, he exp
 
 ## Tuesday 5 Nov 2019
 
-This day I finished my sketching for the pitch that we need to do in the afternoon. It was a pretty busy day with a lot of colleges about code and functional programming. We got an assignment to clean up the enquete that we filled in for **data visualization**. We needed to do this with making use of functional programming and show/explain this Friday. I finished my concept and written it down in my wiki, after this we needed to pitch and I pitched my idea to Rick. He asked me a couple questions and said that it was a good concept. So when this was done we got another college about cleaning up data and after that I started working on my query but I got stuck and it was time to go home.
+This day I finished my [sketching](https://github.com/RooyyDoe/functional-programming/wiki/Concept-idea) for the pitch that we need to do in the afternoon. It was a pretty busy day with a lot of colleges about code and functional programming. We got an assignment to clean up the enquete that we filled in for **data visualization**. We needed to do this with making use of functional programming and show/explain this Friday. I finished my concept and written it down in my wiki, after this we needed to pitch and I pitched my idea to Rick. He asked me a couple questions and said that it was a good concept. So when this was done we got another college about cleaning up data and after that I started working on my query but I got stuck and it was time to go home.
 
 **#GoodConcept #StructuredWork #SparQLHeadache**
 
