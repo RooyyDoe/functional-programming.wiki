@@ -9,3 +9,11 @@ I want to keep this page up to date with my everyday work, struggles and progres
 This day I started working on the new project. We got introduced by Rick, he explained that he was making a exhibit. In this exhibit he wanted to show how much object they really have next to the ones that are placed in the museums. He gave us a couple of options that we could work with for this assignment. After this presentation I started working on my **[concept](https://github.com/RooyyDoe/functional-programming/wiki/Concept-idea)** and did a bit of research in the collection database of the museum. When I had written down my concept and talked about it with some class mates I started to look for a chart that could fit exactly what I wanted. I finally choose the **[Radar Chart](http://bl.ocks.org/nbremer/21746a9668ffdf6d8242)** this chart was going to help me get a good visualization of the concept I have. I started drawing and sketching and will finish that tomorrow.
 
 **#NewCourse #HypedForD3 #QueryTime...**
+
+## Tuesday 5 Nov 2019
+
+This day I finished my sketching for the pitch that we need to do in the afternoon. It was a pretty busy day with a lot of colleges about code and functional programming. We got an assignment to clean up the enquete that we filled in for **data visualization**. We needed to do this with making use of functional programming and show/explain this Friday. I finished my concept and written it down in my wiki, after this we needed to pitch and I pitched my idea to Rick. He asked me a couple questions and said that it was a good concept. So when this was done we got another college about cleaning up data and after that I started working on my query but I got stuck and it was time to go home.
+
+**#GoodConcept #StructuredWork #SparQLHeadache**
+
+## Wednesday 6 Nov 2019
