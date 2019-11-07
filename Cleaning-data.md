@@ -1,1 +1,3 @@
-I am going to clean data ;)
+# **SPARQL** data queries
+
+# Functional programming process 
