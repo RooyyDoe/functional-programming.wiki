@@ -21,3 +21,8 @@ This day I finished my **[sketching](https://github.com/RooyyDoe/functional-prog
 This day I started working on the real functional programming (Cleaning my Sparql data). I made a couple Sparql queries and talked with [Thijs Spijker](https://github.com/iSirThijs) how I should get my data and he explained me that I could make a couple different queries that would give me back all the continents and all the head categories and then I needed a count of all the objects in the category and sub categories. This will be around three queries that I am going to be using in my project. These query results are going to get cleaned by javascript. The [progress](https://github.com/RooyyDoe/functional-programming/wiki/Cleaning-data) I am making in this project with cleaning data will be better explained at another chapter of this wiki. Whenever I got stuck or needed an explanation of something that I did not understand [Thijs Spijker](https://github.com/iSirThijs) helped me with this I am thankful that he did all this!
 
 **#FunctionalProgramming #GotSomeHelp #GotShitWorking**
+
+## Thursday 6 Nov 2019
+This day I wanted to documented all my progress I made on the functional programming and add comments to the code I made. This day I did not felt that well and did not do that much on the work at all, I also stayed at home for the day what wasn't the best idea because of much distractions. Anyway I tried to work on my wiki page and the code comments so that I could show Friday how far I've gotten. 
+
+**#LazyDay #FeelingSick #NoSleep**
