@@ -77,8 +77,71 @@ At first I created the map structure of my project and looked into functional pr
 - [x] Trying to get this working to get all my results and link them to each other(Foreach)
 - [ ] *Loading...*
 
-I created my main.js file and the first task I gave myself was 
+I created my main.js file and assigned my queries and endpoint to a variable so that I can use them later in my code.
 
+```javascript
 
-[Thijs Spijker](https://github.com/iSirThijs) Explained that I could use IIFE to Immediately Invoked Function Expression. (Runs as soon as it is defined)
+// Const variable with the API endpoint in it.
+const url = 'https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-33/sparql';
+
+// Const variable with a query from sparQL in it.
+const query = `
+		PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+		PREFIX dc: <http://purl.org/dc/elements/1.1/>
+		PREFIX dct: <http://purl.org/dc/terms/>
+		PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+		PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+		PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+		SELECT ?superCategory  WHERE {
+				<https://hdl.handle.net/20.500.11840/termmaster2802> skos:narrower ?superCategory .
+		}`;
+
+```
+
+I took my code fetch code from frontend-applications and tried to get it to work in this project. I found out that whenever I tried to recieve the data I was getting a pending response and I did not know how to work around this.
+
+```javascript
+
+function runQuery(url, query){
+	return fetch(url+'?query='+ encodeURIComponent(query) +'&format=json')
+		.then(res => res.json()) 
+		.then(json => {
+			return json.results.bindings;
+		});
+	}
+
+```
+
+I needed to work around this and started converting my query into a **async await** function. On this way my code was more readable and [Thijs Spijker](https://github.com/iSirThijs) Explained that I could use IIFE to Immediately Invoked Function Expression. (Runs as soon as it is defined). 
+
+```javascript
+
+(async () => {
+	// makes variables with rawData results of continent and categories
+	let rawCategoryResults = await runQuery(url,query);
+	let rawContinentResults = await runQuery(url,query2);
+})();
+
+// This async function will get all the data out of the database.
+async function runQuery(url, query){
+	// This will fetch the URL/Query and get the json data and put it in a response
+	let response = await fetch(url+'?query='+ encodeURIComponent(query) +'&format=json');
+	// when the response happened it will get turned to json and put in another variable
+	let json = await response.json();
+	// Here you return the rawData so it can be used out of the async function.
+	return json.results.bindings;
+}
+
+```
+
+It isn't possible to invoke an async function on top level code and await can't be used inside a normal function. This is mainly to test if my functions are working. When I have written down all my functions and I have cleaned my data on the exact way I want it, I want to rewrite this and make it a normal Async function instead of a IIFE.
+
+Results:
+<details>
+
+<img width="717" alt="Schermafdruk 2019-11-08 12 33 05" src="https://user-images.githubusercontent.com/40355914/68473699-f2de7e80-0223-11ea-9f85-f97752c00a25.png">
+<img width="648" alt="Schermafdruk 2019-11-08 12 33 16" src="https://user-images.githubusercontent.com/40355914/68473702-f4a84200-0223-11ea-82bc-a120e9419eff.png">
+
+</details>
 
