@@ -145,3 +145,89 @@ Results:
 
 </details>
 
+Now I needed to clean up my data so I would get an array full with every URI of the continents and the main categories. So I needed to make a clean up function for this. At first I started to make a foreach that went through the rawData. The foreach did not work as I wanted it to work.
+
+```javascript
+
+	// let cleanResults = []
+	// rawResults.forEach(function (rawResult) {
+	// 	for(let key in rawResult) {
+	// 		cleanResults.push(rawResult[key].value);
+	// 	}	
+	// 	// console.log(rawResults[0].categoryName.value, index);
+	// });
+
+	// return cleanResults;
+
+```
+
+So when this did not work how I wanted it too. I found out Reduce did exactly what I needed. This method executes a reducer function on every element of the array and resulting in a single output value. As initialValue I added an empty array that will get filled with all the cleaned values out of the rawData.
+
+```javascript
+
+// This function will clean up the rawData results.
+function cleanData(rawResults) {
+	// Using the reduces function to go through every result of the rawData. and make a new 
+	// array of it.
+	return rawResults.reduce((cleanResults, rawResult) => {
+		// looping through key of the results
+		for(let key in rawResult) {
+			// if the datatype is an integer it will use a parseInt to make the value a real
+			// Integer. and after that pushes it to cleanResults.
+			if (rawResult[key].datatype === "http://www.w3.org/2001/XMLSchema#integer") {
+				let parsed = parseInt(rawResult[key].value, 10);
+				cleanResults.push(parsed);
+			// Pushes the results into cleanResults
+			} else cleanResults.push(rawResult[key].value);
+		}
+		// return results so it can be used outside the function
+		return cleanResults;	
+	// initial value (array with all the new data)
+	},[]); 
+
+```
+<details>
+
+<img width="823" alt="Schermafdruk 2019-11-08 12 58 17" src="https://user-images.githubusercontent.com/40355914/68475088-7352ae80-0227-11ea-99e0-04712144f929.png">
+
+</details>
+
+This function takes every key in the object and of this key it will put the value into a new array (cleanResults). This function can be Re-used on every query that I have, but I also needed to build in a if statement in the for loop. I will get back on this later in the progress when I am starting to count up all the category objects.
+
+I wanted to look if it was possible to count up all the objects to a total value for this I made another Reducer function and used the example on the reducer MDN page where they use a reducer function to count up different value in an array. Because I already made this it went pretty easy and had no problems except it only made an array and not a integer.
+
+```javascript
+
+// Function that counts up all the sub category objects and gives back one total number
+function countCategoryResults(results) {
+	// Reduce with an accumulator and the current The returned value will 
+	// be in current and it will get count up by the totalObject, like a foreach
+	return results.reduce((totalObjects, currentObjects) => {
+		// returns totalObject add up by currentObjects
+		return totalObjects + currentObjects;
+	});
+}
+
+```
+
+Also added the last query that I made where I count every object in different categories.
+
+<details> 
+
+```
+SELECT ?categoryName (COUNT(?category) AS ?categoryAmount) WHERE {
+  
+       <https://hdl.handle.net/20.500.11840/termmaster3> skos:narrower* ?continent .
+  	   ?obj dct:spatial ?continent .
+  
+  	   <https://hdl.handle.net/20.500.11840/termmaster2803> skos:narrower* ?category .
+       ?obj edm:isRelatedTo ?category .
+  	   ?category skos:prefLabel ?categoryName .
+  	   
+} GROUP BY ?categoryName
+```
+
+</details>
+
+I needed to turn the string into an integer with parseInt and this is where I used the if statement in cleaningData code. It checks if there is a key.value with datatype and then if it sees that there is an integer in this datatype it changes it into a integer instead of a string and then adds it into a new array. When this is done the countUp function will run over this and add up every integer in this array and make a final value and show this.
+
