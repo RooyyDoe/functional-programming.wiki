@@ -279,11 +279,11 @@ I wanted to filter all the empty arrays out of this clean result. I did this wit
 
 ```javascript
 
-			if (cleanResult.length > 0) {
-				let finalCatResult = countCategoryResults(cleanResult);
-				// Presentation of what I have right now. with template literals.
-				console.log(`Continent ${continentUri} has ${finalCatResult} in categorie ${categoryUri}`);
-			}
+	if (cleanResult.length > 0) {
+		let finalCatResult = countCategoryResults(cleanResult);
+		// Presentation of what I have right now. with template literals.
+		console.log(`Continent ${continentUri} has ${finalCatResult} in categorie ${categoryUri}`);
+	}
 
 ```
 
