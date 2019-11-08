@@ -23,6 +23,10 @@ This day I started working on the real functional programming (Cleaning my Sparq
 **#FunctionalProgramming #GotSomeHelp #GotShitWorking**
 
 ## Thursday 6 Nov 2019
+
 This day I wanted to documented all my progress I made on the functional programming and add comments to the code I made. This day I did not felt that well and did not do that much on the work at all, I also stayed at home for the day what wasn't the best idea because of much distractions. Anyway I tried to work on my wiki page and the code comments so that I could show Friday how far I've gotten. 
 
 **#LazyDay #FeelingSick #NoSleep**
+
+## Friday 6 Nov 2019
+
