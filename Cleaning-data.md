@@ -287,4 +287,4 @@ I wanted to filter all the empty arrays out of this clean result. I did this wit
 
 ```
 
-
+![BetterQuery](https://media.giphy.com/media/ZYQkXf6j0bD9zzkSjO/giphy.gif)
