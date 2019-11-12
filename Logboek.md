@@ -30,3 +30,18 @@ This day I wanted to documented all my progress I made on the functional program
 
 ## Friday 6 Nov 2019
 
+This day we had the first formative evaluation. We needed to show how far we are and what we have done this week. In the morning I wanted to keep working on my Wiki/Readme. Because I had a lot of code but did forget to document it all. So I needed to go back to step one and redo my process again. This helped me with understanding my code even better. Even I knew how to fix the problems that I was having issues with before this. You can really see that if you just write everything down it is a easy way to rethink the process that happened and think about it twice and maybe fix the issues you had on that moment. After the evaluation the teacher told me that I was doing just fine and that I needed to fix some code issues and just keep working and don't stop. He also told me that my D3 radar chart was very easy to use.
+
+**#FinallyWeekend #BeersForEveryone #MuchWorkToDo**
+
+## Monday 11 Nov 2019
+
+This was the day we needed to go work on the HVA in Amsterdam. We had a college of the dataweek that lasted for two boring hours. They started around 10:30 and they lasted till 12:00 and after that we started around 12:30 with the class. We had a small room on the HVA and almost no outlets. Then the teacher also held a college that lasted for two hours and he finished around 15:00 and it was almost the end of the day. I was so tired of all the talking and information that I couldn't get any work done. The only thing I have done this day is researching my D3 chart and how I needed to get this chart to work in my own code. This worked out so hopefully when I finish cleaning my data I can do this and finish this course.
+
+**#BrainFart #Mondayss... #WastedByInformation**
+
+## Tuesday 12 Nov 2019
+
+This day I started on the further cleaning of my code and trying to get the exact data structure I need for D3. I started deleting my IIFE and trying to make use of the .then chain with promises and async. I am very new to this and I am still having trouble with understanding what some features do of my code and I am scared that I can't explain it on the right way. I got close to finish my cleaning process to get the data structure I need, but there are some flaws in my code what I don't really understand and it is still not completely done. I still need to get the object into an object structure, for this I need to use two foreach or an for loop and a foreach my teacher told me that I need to do this different. This was because it wasn't clean functional code. I think I am just going to do it anyway, I have no other options that I know that work and I asked around in my group and they also don't know anything that I can use in my code.
+
+**#Headache #HeavyCodingDay #LoveThijs<3**
