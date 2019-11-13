@@ -8,6 +8,6 @@
 
 After finishing up my concept I needed a chart that can show observations of the data that I wanted to show. When I was searching in the D3 examples I had picked out a few charts that I could possibly use with the concept that I had. At the end I picked out the [Radar chart](https://www.visualcinnamon.com/2015/10/different-look-d3-radar-chart.html). This was because the way it looked was interesting and the d3 code to use this chart did not look to difficult.
 
-## Code examples
+## d3.js Code
 
 *Still Loading.. *
