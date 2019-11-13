@@ -288,3 +288,5 @@ I wanted to filter all the empty arrays out of this clean result. I did this wit
 ```
 
 ![BetterQuery](https://media.giphy.com/media/jskO5XiIy71SG5YVqI/giphy.gif)
+
+When I finally got my results I needed to convert everything that I had done with an ```IIFE```
