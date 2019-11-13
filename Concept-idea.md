@@ -1,6 +1,6 @@
 # Concept
 
-As concept I want to show Which continent has the most objects out of different categories and what kind of categorie has the highest or lowest percentage. To do this I want to create an overview that shows every head categories in a radar chart. In this chart I want to make five circular grid types. The chart will make use of interactive styles like filtering on the categories or continents, but also annotating will be used in this chart to give extra information like percentage and difference between the continents. 
+I want to show for all the categories how the objects are distributed over the continents within a certain category. To do this I want to create an overview that shows all the main categories in a radar chart. In this chart I want to make five circular grid types displaying the amount of objects in percentage within a category. The continents will be displayed as different chart layers where each continent has a different color. The chart will make use of interactive styles such as filtering on the different categories or continents, but also annotating will be used in this chart to provide more information about the exact value of the percentage and the difference between the continents.
 
 This visualization will help the user to get a better understanding on how much items there are in the collection of the museums. The items that are exhibited in the museums is nothing if you compare it with the whole collection. This visualization will also help Rick get a better overview for the exhibition of the collection.
 
