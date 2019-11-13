@@ -45,3 +45,9 @@ This was the day we needed to go work on the HVA in Amsterdam. We had a college 
 This day I started on the further cleaning of my code and trying to get the exact data structure I need for D3. I started deleting my IIFE and trying to make use of the .then chain with promises and async. I am very new to this and I am still having trouble with understanding what some features do of my code and I am scared that I can't explain it on the right way. I got close to finish my cleaning process to get the data structure I need, but there are some flaws in my code what I don't really understand and it is still not completely done. I still need to get the object into an object structure, for this I need to use two foreach or an for loop and a foreach my teacher told me that I need to do this different. This was because it wasn't clean functional code. I think I am just going to do it anyway, I have no other options that I know that work and I asked around in my group and they also don't know anything that I can use in my code.
 
 **#Headache #HeavyCodingDay #LoveThijs<3**
+
+## Wednesday 13 Nov 2019
+
+This day I kept on working on cleaning my code and get the exact data structure that I want. I am really having big troubles with the functions and code I am working with. I think I took it to a way to high level for me to achieve what I wanted to achieve. It is not that I am going to give up, but for next time I need to give a closer look to what I need to do for coding and functional programming. I am still learning a lot of friends and teachers explaining and trying out the code and see if I can get it working. After a while I finally fixed that I count up all the objects into one value and have 19 of them in one array. Now that I have all the values I need to figure out how to put them all together in one structure.. I am a bit stressed that I don't going to finish my products in time.
+
+**#StressedForTheEnd #NeedAnMiracle #FuckMyLife**
