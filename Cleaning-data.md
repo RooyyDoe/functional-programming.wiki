@@ -65,17 +65,17 @@ In the query above I made it so that I only get one main category and all the su
 
 At first I created the map structure of my project and looked into functional programming with a simple but good article that goes in on the basics of this [Ali Spittel](https://www.sitepoint.com/what-is-functional-programming/). She mainly talks about the Core Principles of Functional Programming and gives little examples with this.
 
-**- [x] Create a JS file and put every query into a variable**
-**- [x] Re-build my old fetch function to an async function**
-**- [x] Making use of IIFE for testing**
-**- [x] Creating a clean up function that cleans my rawData *(Foreach, Reduce)***
-**- [x] Testing the cleanUp function**
-**- [x] Creating a function that counts up the objects to one integer.**
-**- [x] Testing the countUp function**
-**- [x] Adding if statement to turn string into integer when datatype is integer.**
-**- [x] Checking results**
-**- [x] Trying to get this working to get all my results and link them to each other(Foreach)**
-**- [ ] *Loading...***
+- [x] Create a JS file and put every query into a variable
+- [x] Re-build my old fetch function to an async function
+- [x] Making use of IIFE for testing
+- [x] Creating a clean up function that cleans my rawData *(Foreach, Reduce)
+- [x] Testing the cleanUp function
+- [x] Creating a function that counts up the objects to one integer.
+- [x] Testing the countUp function
+- [x] Adding if statement to turn string into integer when datatype is integer.
+- [x] Checking results
+- [x] Trying to get this working to get all my results and link them to each other(Foreach)
+- [ ] *Loading...*
 
 I created my main.js file and assigned my queries and endpoint to a variable so that I can use them later in my code.
 
