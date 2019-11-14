@@ -1,1 +1,165 @@
-*Still loading..*
+This are the first steps I made into this course and this all changed when I got further into the coding and saw what I actually needed.
+
+- [x] Create a JS file and put every query into a variable
+- [x] Re-build my old fetch function to an async function
+- [x] Making use of IIFE for testing
+- [x] Creating a clean up function that cleans my rawData *(Foreach, Reduce)
+- [x] Testing the cleanUp function
+- [x] Creating a function that counts up the objects to one integer.
+- [x] Testing the countUp function
+- [x] Adding if statement to turn string into integer when datatype is integer.
+- [x] Checking results
+- [x] Trying to get this working to get all my results and link them to each other(Foreach)
+
+I created my main.js file and assigned my queries and endpoint to a variable so that I can use them later in my code.
+
+```javascript
+
+// Const variable with the API endpoint in it.
+const url = 'https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-33/sparql';
+
+// Const variable with a query from sparQL in it.
+const query = `
+		PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+		PREFIX dc: <http://purl.org/dc/elements/1.1/>
+		PREFIX dct: <http://purl.org/dc/terms/>
+		PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+		PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+		PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+		SELECT ?superCategory  WHERE {
+				<https://hdl.handle.net/20.500.11840/termmaster2802> skos:narrower ?superCategory .
+		}`;
+
+```
+
+I took my code fetch code from frontend-applications and tried to get it to work in this project. I found out that whenever I tried to recieve the data I was getting a pending response and I did not know how to work around this.
+
+```javascript
+
+function runQuery(url, query){
+	return fetch(url+'?query='+ encodeURIComponent(query) +'&format=json')
+		.then(res => res.json()) 
+		.then(json => {
+			return json.results.bindings;
+		});
+	}
+
+```
+
+I needed to work around this and started converting my query into a **async await** function. On this way my code was more readable and [Thijs Spijker](https://github.com/iSirThijs) Explained that I could use IIFE to Immediately Invoked Function Expression. (Runs as soon as it is defined). 
+
+```javascript
+
+(async () => {
+	// makes variables with rawData results of continent and categories
+	let rawCategoryResults = await runQuery(url,query);
+	let rawContinentResults = await runQuery(url,query2);
+})();
+
+// This async function will get all the data out of the database.
+async function runQuery(url, query){
+	// This will fetch the URL/Query and get the json data and put it in a response
+	let response = await fetch(url+'?query='+ encodeURIComponent(query) +'&format=json');
+	// when the response happened it will get turned to json and put in another variable
+	let json = await response.json();
+	// Here you return the rawData so it can be used out of the async function.
+	return json.results.bindings;
+}
+
+```
+
+It isn't possible to invoke an async function on top level code and await can't be used inside a normal function. This is mainly to test if my functions are working. When I have written down all my functions and I have cleaned my data on the exact way I want it, I want to rewrite this and make it a normal Async function instead of a IIFE.
+
+Results:
+<details>
+
+<img width="717" alt="Schermafdruk 2019-11-08 12 33 05" src="https://user-images.githubusercontent.com/40355914/68473699-f2de7e80-0223-11ea-9f85-f97752c00a25.png">
+<img width="648" alt="Schermafdruk 2019-11-08 12 33 16" src="https://user-images.githubusercontent.com/40355914/68473702-f4a84200-0223-11ea-82bc-a120e9419eff.png">
+
+</details>
+
+Now I needed to clean up my data so I would get an array full with every URI of the continents and the main categories. So I needed to make a clean up function for this. At first I started to make a foreach that went through the rawData. The foreach did not work as I wanted it to work.
+
+```javascript
+
+	let cleanResults = []
+	// rawResults.forEach(function (rawResult) {
+	// 	for(let key in rawResult) {
+	// 		cleanResults.push(rawResult[key].value);
+	// 	}	
+	// 	// console.log(rawResults[0].categoryName.value, index);
+	// });
+
+	// return cleanResults;
+
+```
+
+So when this did not work how I wanted it too. I found out Reduce did exactly what I needed. This method executes a reducer function on every element of the array and resulting in a single output value. As initialValue I added an empty array that will get filled with all the cleaned values out of the rawData.
+
+```javascript
+
+// This function will clean up the rawData results.
+function cleanData(rawResults) {
+	// Using the reduces function to go through every result of the rawData. and make a new 
+	// array of it.
+	return rawResults.reduce((cleanResults, rawResult) => {
+		// looping through key of the results
+		for(let key in rawResult) {
+			// if the datatype is an integer it will use a parseInt to make the value a real
+			// Integer. and after that pushes it to cleanResults.
+			if (rawResult[key].datatype === "http://www.w3.org/2001/XMLSchema#integer") {
+				let parsed = parseInt(rawResult[key].value, 10);
+				cleanResults.push(parsed);
+			// Pushes the results into cleanResults
+			} else cleanResults.push(rawResult[key].value);
+		}
+		// return results so it can be used outside the function
+		return cleanResults;	
+	// initial value (array with all the new data)
+	},[]); 
+
+```
+<details>
+
+<img width="823" alt="Schermafdruk 2019-11-08 12 58 17" src="https://user-images.githubusercontent.com/40355914/68475088-7352ae80-0227-11ea-99e0-04712144f929.png">
+
+</details>
+
+This function takes every key in the object and of this key it will put the value into a new array (cleanResults). This function can be Re-used on every query that I have, but I also needed to build in a if statement in the for loop. I will get back on this later in the progress when I am starting to count up all the category objects.
+
+I wanted to look if it was possible to count up all the objects to a total value for this I made another Reducer function and used the example on the reducer MDN page where they use a reducer function to count up different value in an array. Because I already made this it went pretty easy and had no problems except it only made an array and not a integer.
+
+```javascript
+
+// Function that counts up all the sub category objects and gives back one total number
+function countCategoryResults(results) {
+	// Reduce with an accumulator and the current The returned value will 
+	// be in current and it will get count up by the totalObject, like a foreach
+	return results.reduce((totalObjects, currentObjects) => {
+		// returns totalObject add up by currentObjects
+		return totalObjects + currentObjects;
+	});
+}
+
+```
+
+Also added the last query that I made where I count every object in different categories.
+
+<details> 
+
+```
+SELECT (COUNT(?category) AS ?categoryAmount) WHERE {
+  
+       <https://hdl.handle.net/20.500.11840/termmaster3> skos:narrower* ?continent .
+  	   ?obj dct:spatial ?continent .
+  
+  	   <https://hdl.handle.net/20.500.11840/termmaster2803> skos:narrower* ?category .
+       ?obj edm:isRelatedTo ?category .
+  	   ?category skos:prefLabel ?categoryName .
+  	   
+} GROUP BY ?categoryName
+```
+
+
+</details>
