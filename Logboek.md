@@ -51,3 +51,9 @@ This day I started on the further cleaning of my code and trying to get the exac
 This day I kept on working on cleaning my code and get the exact data structure that I want. I am really having big troubles with the functions and code I am working with. I think I took it to a way to high level for me to achieve what I wanted to achieve. It is not that I am going to give up, but for next time I need to give a closer look to what I need to do for coding and functional programming. I am still learning a lot of friends and teachers explaining and trying out the code and see if I can get it working. After a while I finally fixed that I count up all the objects into one value and have 19 of them in one array. Now that I have all the values I need to figure out how to put them all together in one structure.. I am a bit stressed that I don't going to finish my products in time.
 
 **#StressedForTheEnd #NeedAnMiracle #FuckMyLife**
+
+## Thursday 14 Nov 2019
+
+This is the last day that I can finish my final product. Well I can work on it tomorrow as well but I need to get as far as possible. I am behind and I am still having trouble with my code and getting the exact data I need. At the end of this day I reached my goal and got the final structure I needed. Now I only need to add some extra structure to get the percentages of the counts. I am kinda happy but also not. It is evening now and I need to still do a lot of homework and I am kinda scared that I am not going to finish everything on time before tomorrow. I still need to edit my functional cleaning page on wiki and add my new process I made. Next to that I still need to load all my code into D3. Hopefully I can get this done wish me luck....
+
+**#Scared #NeedMoreTime #NoTimeToFail**
