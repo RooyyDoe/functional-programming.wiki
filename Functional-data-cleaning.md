@@ -4,10 +4,22 @@ At first I created the map structure of my project and looked into functional pr
 
 I needed to work with a ```.then``` chain so that I could make use of async functions and could get rid of the ```IIFE```. This was pretty new for me and I did not know anything about it. [Thijs Spijker](https://github.com/iSirThijs) showed me how all of this worked and showed me examples. Making use of promise chaining would also improve the readability of my code. I started trying to get the ```.then``` working in my code and understand how it all worked and what I could do with it. My final ```.then``` chain will look as following:
 
-- [ ] Getting rid of the ```IIFE``` and changing it into an ```.then``` chain
-- [ ]
-- [ ]
-- [ ]
+- [ ] **.then** => Getting rid of the ```IIFE``` and changing it into an ```.then``` chain
+- [ ] **.then** => RunQuery Fetch function for getting data from API
+- [ ] **.then** => Cleaning the rawContinent data
+- [ ] **.then** => Creating a mainData array with a object inside of it
+- [ ] **.then** => Adding all the category Uri's to mainData
+- [ ] **.then** => Making an object of the category array
+- [ ] **.then** => Promise chain of looping through query 50+ time (Array with objectCount)
+- [ ] **.then** => adding up every objectCount array together from one category
+- [ ] **.then** => Making global objectCount of every continent
+- [ ] **.then** => Calculating the percentage of every category in a continent.
+- [ ] **.then** => Sending it to D3.js
+
+### Getting rid of the ```IIFE``` and changing it into an ```.then``` chain
+
+
+
 <img width="501" alt="Schermafdruk 2019-11-12 12 36 06" src="https://user-images.githubusercontent.com/40355914/68796924-ea3add80-0653-11ea-9971-3614efb79324.png">
 
 This is how I started I read my ```IIFE``` from top to bottom and tried to figure out how I needed to make my ```.then``` chain. I could just re-use my old functions and if I needed new ones I would make them. I needed to refurb my ```getCategories``` function into a promise. What I did before this was just calling the query in a global variable but now I made it like this so it waits till the function gets called and then it returns a promise.
