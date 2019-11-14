@@ -3,13 +3,15 @@ This are the first steps I made into this course and this all changed when I got
 - [x] Create a JS file and put every query into a variable
 - [x] Re-build my old fetch function to an async function
 - [x] Making use of IIFE for testing
-- [x] Creating a clean up function that cleans my rawData *(Foreach, Reduce)
+- [x] Creating a clean up function that cleans my rawData (Foreach, Reduce)
 - [x] Testing the cleanUp function
 - [x] Creating a function that counts up the objects to one integer.
 - [x] Testing the countUp function
 - [x] Adding if statement to turn string into integer when datatype is integer.
 - [x] Checking results
 - [x] Trying to get this working to get all my results and link them to each other(Foreach)
+
+### Create a JS file and put every query into a variable
 
 I created my main.js file and assigned my queries and endpoint to a variable so that I can use them later in my code.
 
@@ -33,6 +35,8 @@ const query = `
 
 ```
 
+### Re-build my old fetch function to an async function
+
 I took my code fetch code from frontend-applications and tried to get it to work in this project. I found out that whenever I tried to recieve the data I was getting a pending response and I did not know how to work around this.
 
 ```javascript
@@ -46,6 +50,8 @@ function runQuery(url, query){
 	}
 
 ```
+
+### Making use of IIFE for testing
 
 I needed to work around this and started converting my query into a **async await** function. On this way my code was more readable and [Thijs Spijker](https://github.com/iSirThijs) Explained that I could use IIFE to Immediately Invoked Function Expression. (Runs as soon as it is defined). 
 
@@ -79,6 +85,8 @@ Results:
 
 </details>
 
+### Creating a clean up function that cleans my rawData
+
 Now I needed to clean up my data so I would get an array full with every URI of the continents and the main categories. So I needed to make a clean up function for this. At first I started to make a foreach that went through the rawData. The foreach did not work as I wanted it to work.
 
 ```javascript
@@ -94,6 +102,8 @@ Now I needed to clean up my data so I would get an array full with every URI of 
 	// return cleanResults;
 
 ```
+
+### Adding if statement to turn string into integer when datatype is integer.
 
 So when this did not work how I wanted it too. I found out Reduce did exactly what I needed. This method executes a reducer function on every element of the array and resulting in a single output value. As initialValue I added an empty array that will get filled with all the cleaned values out of the rawData.
 
@@ -126,6 +136,8 @@ function cleanData(rawResults) {
 
 </details>
 
+### Creating a function that counts up the objects to one integer.
+
 This function takes every key in the object and of this key it will put the value into a new array (cleanResults). This function can be Re-used on every query that I have, but I also needed to build in a if statement in the for loop. I will get back on this later in the progress when I am starting to count up all the category objects.
 
 I wanted to look if it was possible to count up all the objects to a total value for this I made another Reducer function and used the example on the reducer MDN page where they use a reducer function to count up different value in an array. Because I already made this it went pretty easy and had no problems except it only made an array and not a integer.
@@ -143,6 +155,7 @@ function countCategoryResults(results) {
 }
 
 ```
+### Trying to get this working to get all my results and link them to each other(Foreach)
 
 Also added the last query that I made where I count every object in different categories.
 
