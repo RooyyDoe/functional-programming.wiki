@@ -59,4 +59,4 @@ SELECT ?categoryName (COUNT(?category) AS ?categoryAmount) WHERE {
 
 </details>
 
-In the query above I made it so that I only get one main category and all the sub categories of this collection *(jacht, visserij, voedselgaring)*. In javascript I want to use template literals and loops to get all the categories and link them to the continents. This will be further explained in by the subject **Functional Programming**
+In the query above I made it so that I only get one main category and all the sub categories of this collection *(jacht, visserij, voedselgaring)*. In javascript I want to use template literals and loops to get all the categories and link them to the continents. This will be further explained in by the subject [Functional Cleaning Data](https://github.com/RooyyDoe/functional-programming/wiki/Functional-data-cleaning)
