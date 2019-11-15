@@ -295,6 +295,8 @@ function wrap(text, width) {
 
 ```
 
+### Code that works with the library in ```main.js```
+
 This is the code that I needed to load in my data. When I had cleaned my query data I needed to assign cleanData to the variable ```data```. When I did this I finally got my results on the page and found out that this chart wasn't the right chart for my cleanedData.
 
 
