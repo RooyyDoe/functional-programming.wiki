@@ -29,7 +29,7 @@ radarChart('.radarChart', data, radarChartOptions);
 
 ```
 
-How the radar chart is setup:
+This is the d3 setup that I copied from the project of Nadieh Bremer:
 
 <details>
 
