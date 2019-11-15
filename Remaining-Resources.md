@@ -1,16 +1,16 @@
 # Extern Resources
-```https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set```
 
-```https://developer.mozilla.org/nl/docs/Web/JavaScript/Reference/Global_Objects/Array/map```
 
-```https://developer.mozilla.org/nl/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach```
+[Map](https://developer.mozilla.org/nl/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
 
-```https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push```
+[forEach](https://developer.mozilla.org/nl/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach)
 
-```https://stackoverflow.com/questions/9005778/javascript-push-array-onto-array-with-for-loop```
+[Array Push](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)
 
-```http://bl.ocks.org/nbremer/21746a9668ffdf6d8242```
+[Push array into array](https://stackoverflow.com/questions/9005778/javascript-push-array-onto-array-with-for-loop)
 
-```https://javascript.info/promise-chaining```
+[d3.js](http://bl.ocks.org/nbremer/21746a9668ffdf6d8242)
 
-```https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function```
+[.then chaining](https://javascript.info/promise-chaining)
+
+[Async](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
