@@ -151,24 +151,94 @@ function cleanData(rawResults) {
 
 ### Creating a mainData array with a object inside of it
 
+To load in my data to ```d3.js``` I need to get a certain data structure. I have written this structure down to get a good overview for myself and see how I need to build it. I am going to do this in ```.then``` steps and will explain them in this process.
+
+**Data Structure Example**
+
+<details>
+
+<img width="317" alt="Schermafdruk 2019-11-13 21 41 13" src="https://user-images.githubusercontent.com/40355914/68804370-deeeae80-0661-11ea-8c3a-d4da9a40f183.png">
+
+</details>
+
+I started with creating this data structure with creating a variable ```mainData```. In this variable I am saving the results that I get from cleaning the continent query. I am using map to override the variable and give it an object ```{ Uri: Uri }```. This will post a list of the continent Uri and is the start of my data structure.
+
+**Mapping object into mainData**
+
+<details>
+
+```javascript
+
+.then((mainData) => mainData.map(uri => {
+	return {uri: uri}
+}))
+
+```
+
+This function will map over mainData and will returns an object with the five Uri urls in it. This is how it looks like before the function invokes:
+
+<img width="409" alt="Schermafdruk 2019-11-15 09 54 37" src="https://user-images.githubusercontent.com/40355914/68930109-f925ab00-078d-11ea-9f62-3b6fe75962a7.png">
+
+And this is after: 
+
+<img width="430" alt="Schermafdruk 2019-11-15 09 59 20" src="https://user-images.githubusercontent.com/40355914/68930437-ac8e9f80-078e-11ea-8106-1cc8477a08b8.png">
+
+</details>
+
 ### Adding all the category Uri's to mainData
 
-### Making an object of the category array
+As the next ```.then``` step I want to create a category array in every continent with all the main category ```Uri``` links. To do this I needed to make a function that runs the query to get this data and then invoke it in the ```.then```
 
-### Promise chain of looping through query 50+ time (Array with objectCount)
+**getCategorie Function**
 
-### adding up every objectCount array together from one category
+<details>
 
-### Making global objectCount of every continent
+```javascript
 
-### Calculating the percentage of every category in a continent.
+function getCategories() {
+	return new Promise(async(resolve) => {
+		const categoryQuery = `
+		PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+		PREFIX dc: <http://purl.org/dc/elements/1.1/>
+		PREFIX dct: <http://purl.org/dc/terms/>
+		PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+		PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+		PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 
-### Sending it to D3.js
+		SELECT ?superCategory  WHERE {
+				<https://hdl.handle.net/20.500.11840/termmaster2802> skos:narrower ?superCategory .
+		}`;
 
+		runQuery(url, categoryQuery)
+			.then((rawCategoryData) => cleanData(rawCategoryData))
+			// .then((cleanCategoryData => combineContinentWithCategory(continentUriArray, cleanCategoryData)))
+			.then((cleanResults) => resolve(cleanResults));
+	});
+}
 
+```
 
+I am making use of a promise within this function so that I can return the ```.then``` chain out of this function when the promise is done. So when the query runs and the data is cleaned it will resolve it into the global scope so that I can invoke this function at the top ```.then``` chain. 
 
-This is how I started I read my ```IIFE``` from top to bottom and tried to figure out how I needed to make my ```.then``` chain. I could just re-use my old functions and if I needed new ones I would make them. I needed to refurb my ```getCategories``` function into a promise. What I did before this was just calling the query in a global variable but now I made it like this so it waits till the function gets called and then it returns a promise.
+</details>
+
+I am making an async ```.then``` where I am invoking the ```getCaregories()``` with an ```await``` so it waits till the query data is returned in the global scope and then it will put the data into the ```catArray``` variable. It will then map over mainData and makes key categories in continent and put in the value of ```catArray``` and after that it will return the ```object``` (continent).
+
+```javascript
+
+.then(async (mainData) => {
+	let catArray = await getCategories();
+
+	return mainData.map((continent) => {
+		continent.categories = catArray;
+		return continent;
+	});
+})
+
+```
+**Old code**
+
+<details>
 
 <img width="790" alt="Schermafdruk 2019-11-12 12 35 15" src="https://user-images.githubusercontent.com/40355914/68797899-b3fe5d80-0655-11ea-8761-a8676e8587da.png">
 
@@ -184,6 +254,61 @@ In this function I am combining the ```uri``` from continent with the ```uri``` 
 <img width="440" alt="Schermafdruk 2019-11-12 12 35 50" src="https://user-images.githubusercontent.com/40355914/68800986-68e74900-065b-11ea-9c22-d78e3ee7f3d5.png">
 
 This is what I got as results from combining the Uri's I wanted to leave this for what it was now. This was because I did not know how to go further on this. I started working on how to fix up that I one big array with only ```integers``` for this I made another function with a promise inside this.
+
+</details>
+
+**Results after new code**
+
+<details>
+
+This is how the ```catArray``` looks 
+
+<img width="423" alt="Schermafdruk 2019-11-15 10 31 06" src="https://user-images.githubusercontent.com/40355914/68932814-a8b14c00-0793-11ea-91b2-7e710f3a339e.png">
+
+And this is after the function runs
+
+<img width="431" alt="Schermafdruk 2019-11-15 10 33 09" src="https://user-images.githubusercontent.com/40355914/68932819-ab13a600-0793-11ea-84d1-83d60192538d.png">
+
+</details>
+
+### Making an object of the category array
+
+Now that I have an array in continents with all the Uri urls I need to convert this to a Object with the next ```.then``` This is exact the same as I have done when I turned the continent Uri urls into an object. Only the categories array is nested into continent so I need to use map two times to get into the categories.
+
+```javascript
+
+.then((mainData)=> mainData.map(continent => {
+	continent.categories = continent.categories.map(uri => {
+		return {uri: uri};
+	}); 
+	return continent;
+}))
+
+```
+
+<details>
+
+This is how the data in categories looks when this ```.then``` has not run yet.
+
+<img width="431" alt="Schermafdruk 2019-11-15 10 33 09" src="https://user-images.githubusercontent.com/40355914/68932819-ab13a600-0793-11ea-84d1-83d60192538d.png">
+
+And this is after the ```.then``` runs
+
+<img width="428" alt="Schermafdruk 2019-11-15 10 38 28" src="https://user-images.githubusercontent.com/40355914/68933112-473dad00-0794-11ea-93e1-6cd10adb5fc9.png">
+
+</details>
+
+### Promise chain of looping through query 50+ time (Array with objectCount)
+
+### adding up every objectCount array together from one category
+
+### Making global objectCount of every continent
+
+### Calculating the percentage of every category in a continent.
+
+### Sending it to D3.js
+
+
 
 <img width="762" alt="Schermafdruk 2019-11-12 14 28 20" src="https://user-images.githubusercontent.com/40355914/68802413-2d01b300-065e-11ea-9e8c-0028781e4037.png">
 
@@ -204,10 +329,6 @@ The bottom five arrays with the numbers are the total count of every category in
 <img width="346" alt="Schermafdruk 2019-11-13 22 04 13" src="https://user-images.githubusercontent.com/40355914/68804229-8d462400-0661-11ea-8b1a-ff33fa084287.png">
 
 This is the function that I am using to count up all the objects in the different categories and put them in one value.
-
-What I need to do now is add it in the data structure that I want to create. I asked my teacher how I could do this and he explained me with an example how my data structure needs to look.
-
-<img width="317" alt="Schermafdruk 2019-11-13 21 41 13" src="https://user-images.githubusercontent.com/40355914/68804370-deeeae80-0661-11ea-8c3a-d4da9a40f183.png">
 
 This is going to be the last steps that I need to take. After that I also need to look into ```d3.js``` if they have a ```format``` that calculates percentage other ways I need to make a function for that as well.
 
