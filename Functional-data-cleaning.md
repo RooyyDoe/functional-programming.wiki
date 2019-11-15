@@ -616,8 +616,8 @@ To get it into my d3 code I needed to make an new object where I only put two va
 
 My final data structure will look like this
 
-<img width="655" alt="Schermafdruk 2019-11-15 12 51 51" src="https://user-images.githubusercontent.com/40355914/68941966-94774a00-07a7-11ea-861f-156543faeadc.png">
+<img width="810" alt="Schermafdruk 2019-11-15 12 56 56" src="https://user-images.githubusercontent.com/40355914/68941970-95a87700-07a7-11ea-8647-c5312f85d96f.png">
 
 But the final data structure I need to load into d3 will look like
 
-<img width="810" alt="Schermafdruk 2019-11-15 12 56 56" src="https://user-images.githubusercontent.com/40355914/68941970-95a87700-07a7-11ea-8647-c5312f85d96f.png">
+<img width="655" alt="Schermafdruk 2019-11-15 12 51 51" src="https://user-images.githubusercontent.com/40355914/68941966-94774a00-07a7-11ea-861f-156543faeadc.png">
