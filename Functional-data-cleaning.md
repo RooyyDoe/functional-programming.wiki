@@ -122,6 +122,8 @@ return cleanResults;
 
 ```
 
+</details>
+
 In my new cleaning function I also added that It would turn the objectCount into an ```integer``` when it hat the ```datatype``` of an ```integer```. So as results I would get an array with only integers and to get a total count of the objects I needed to ```invoke``` a function for this. This will be explained later in the process.
 
 **New Cleaning Function** 
