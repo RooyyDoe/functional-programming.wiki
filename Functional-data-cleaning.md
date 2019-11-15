@@ -300,7 +300,217 @@ And this is after the ```.then``` runs
 
 ### Promise chain of looping through query 50+ time (Array with objectCount)
 
+This ```.then``` is for getting all the ```objectCounts``` of the different categories. In this ```.then``` I also need to invoke a function that I made where I am loading in a new query. I need to loop through this query to get all the data I need. But this will give 50+ responses so I need to make a promise.all into my ```.then``` to let it work.
+
+**old function**
+
+<details>
+
+
+Also added the last query that I made where I count every object in different categories.
+
+<details> 
+
+```
+SELECT (COUNT(?category) AS ?categoryAmount) WHERE {
+  
+       <https://hdl.handle.net/20.500.11840/termmaster3> skos:narrower* ?continent .
+  	   ?obj dct:spatial ?continent .
+  
+  	   <https://hdl.handle.net/20.500.11840/termmaster2803> skos:narrower* ?category .
+       ?obj edm:isRelatedTo ?category .
+  	   ?category skos:prefLabel ?categoryName .
+  	   
+} GROUP BY ?categoryName
+```
+
+
+</details>
+
+I needed to turn the string into an integer with ```parseInt``` and this is where I used the if statement in cleaningData code. It checks if there is a ```key.value``` with datatype and then if it sees that there is an integer in this datatype it changes it into an integer instead of a string and then adds it into a new array. When this is done the countUp function will run over this and add up every integer in this array and make a final value and show this.
+
+<img width="537" alt="Schermafdruk 2019-11-08 13 21 59" src="https://user-images.githubusercontent.com/40355914/68476368-c5490380-022a-11ea-8ea4-d905bdc015d2.png">
+
+After doing this I want to loop through a query and link all the values to each other. I was trying to do this with ```template literals``` [Thijs Spijker](https://github.com/iSirThijs) showed me how this worked and how I could use this. At first I needed to make a foreach that looped trough the continents and inside this another ```foreach``` that looped through every category.
+
+```javascript
+
+// foreach that loops over all the cleaned continent results
+	cleanedContinentResults.forEach(async continentUri => {
+		// foreach that loops over all the cleaned category results
+		cleanedCategories.forEach(async categoryUri => {
+			// Using template literals to put the results of the foreach into the query
+			let catQuery = `
+				PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+				PREFIX dc: <http://purl.org/dc/elements/1.1/>
+				PREFIX dct: <http://purl.org/dc/terms/>
+				PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+				PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+				PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+	
+				SELECT (COUNT(?category) AS ?categoryAmount) WHERE {
+					
+					<${continentUri}> skos:narrower* ?continent .
+						?obj dct:spatial ?continent .
+	
+					<${categoryUri}> skos:narrower* ?category .
+						?obj edm:isRelatedTo ?category .
+						?category skos:prefLabel ?categoryName .
+					
+			} GROUP BY ?categoryName`;
+			// Variable with the results of the query that I made with the template literals
+			let catResults = await runQuery(url, catQuery );
+			// Cleaning the catQuery with my cleaning function
+			let cleanResult = cleanData(catResults);
+                        console.log(cleanResult);
+		});
+	});
+
+```
+
+![QueryResult](https://media.giphy.com/media/lQONcMa3ksE9so85T0/giphy.gif)
+
+When I am running this code it returns everything in the console, even empty arrays. I want to clean this up with an if statement so that I get a better overview of the data that I am getting in return. 
+
+I wanted to filter all the empty arrays out of this clean result. I did this with an if statement that only shows the arrays with more than one value in it. It is still not perfect but it is a big step. After that made a string with template literals in it to give a overview for what I have right now.
+
+```javascript
+
+if (cleanResult.length > 0) {
+	let finalCatResult = countCategoryResults(cleanResult);
+	// Presentation of what I have right now. with template literals.
+	console.log(`Continent ${continentUri} has ${finalCatResult} in categorie ${categoryUri}`);
+}
+
+```
+
+![BetterQuery](https://media.giphy.com/media/jskO5XiIy71SG5YVqI/giphy.gif)
+
+</details>
+
+**```getCountOfCategory()``` function**
+
+<details>
+
+This function is a promise because the same reason as the ```getCategorie()``` function. But now it is running multiple queries instead of one. So I need to make a ```promise.all``` for this to get the data that I need. If I don't do this I am getting a chain with ```promises``` that aren't resolved yet
+
+```javascrip
+
+function getCountOfCategory(continentUri, categoryUri) {
+	return new Promise(async(resolve) => {
+		let totalResult = `
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			PREFIX dc: <http://purl.org/dc/elements/1.1/>
+			PREFIX dct: <http://purl.org/dc/terms/>
+			PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+			PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+			PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+			SELECT (COUNT(?category) AS ?categoryAmount) WHERE {
+				
+				<${continentUri}> skos:narrower* ?continent .
+					?obj dct:spatial ?continent .
+
+				<${categoryUri}> skos:narrower* ?category .
+					?obj edm:isRelatedTo ?category .
+					?category skos:prefLabel ?categoryName .
+				
+		} GROUP BY ?categoryName`;
+
+		runQuery(url, totalResult)
+			.then((rawCountData) => cleanData(rawCountData))
+			// .then((countUpData) => countCategoryResults(countUpData))
+			.then((countResults) => resolve(countResults));
+		// .then((cleanCountData => combineCountWithCategory(continentUriArray, cleanCategoryData)))
+		// .then((cleanResults) => resolve(cleanResults));
+	});
+}
+
+```
+
+</details>
+
+With this async function I am looping through the query multiple times to fill it in with the continent Uri urls and the category Uri urls. I am making a variable with ```count``` that is invoking the ```getCountOfCategory()``` and gives the continent/categorie Uri urls as argument with it. It will take the first continent and it will go over this till there are no more categorie Uri Urls when this happens it will go to the next continent and do it all over again till it reaches the last continent.
+
+This will give back a chain with promises. For this I am getting all the promises into ```promise.all``` in here it waits till the chain is complete and after that it will use an await on the return and after that the object will be returned with the count in it.
+
+```javascript
+
+	.then(async (mainData) => {
+	
+		let mainDataPromiseArray = mainData.map(async continent => {
+
+			let categoriesPromiseArray = continent.categories.map(async categorie => {
+				let count = await getCountOfCategory(continent.uri, categorie.uri);
+				return {
+					uri: categorie.uri,
+					count: count
+				};
+	
+			});
+
+			let newCategories = await Promise.all(categoriesPromiseArray);
+
+			continent.categories = newCategories;
+
+			return continent;
+		});
+
+		let newContinents = await Promise.all(mainDataPromiseArray);
+
+		return newContinents;
+
+	})
+
+```
+
+**Results of ```.then``` function**
+
+<details> 
+
+This is how the chain looks like when it is getting all the data
+
+<img width="415" alt="Schermafdruk 2019-11-15 11 31 25" src="https://user-images.githubusercontent.com/40355914/68937669-19a93180-079d-11ea-87ee-657a60b77e9b.png">
+
+And this is how it is going to look when it is done and returns all the promises
+
+<img width="568" alt="Schermafdruk 2019-11-15 11 44 48" src="https://user-images.githubusercontent.com/40355914/68937782-55dc9200-079d-11ea-8033-1bd12b630b44.png">
+
+</details>
+
 ### adding up every objectCount array together from one category
+
+Now that I have arrays of ```objectCount``` I want to add up all the values in one array and get one value as result. I am doing this in the next ```.then``` of the chain. in this ```.then``` I am invoking the ```countCategoryResults()``` so that it will run that function over all the arrays and put out one value in return.
+
+```javascript
+
+.then((mainData) => mainData.map(continent => {
+	// continent.categories.count = countCategoryResults(continent.categories.count);
+	continent.categories = continent.categories.map(category => {
+		category.count = countCategoryResults(category.count);
+		return category;
+	}); 
+	return continent;
+}))
+
+
+```
+
+**Results I am getting**
+
+<details>
+
+This is how one categorie object is looking like
+
+<img width="421" alt="Schermafdruk 2019-11-15 11 58 15" src="https://user-images.githubusercontent.com/40355914/68938734-3a728680-079f-11ea-9e82-4e49a9a8e725.png">
+
+When the ```.then``` function runs and it finishes it will return this
+
+<img width="415" alt="Schermafdruk 2019-11-15 11 58 22" src="https://user-images.githubusercontent.com/40355914/68938737-3c3c4a00-079f-11ea-9fd8-113871f46d4e.png">
+
+</details>
+
+
 
 ### Making global objectCount of every continent
 
