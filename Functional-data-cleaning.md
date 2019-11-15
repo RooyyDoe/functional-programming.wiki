@@ -18,9 +18,153 @@ I needed to work with a ```.then``` chain so that I could make use of async func
 
 ### Getting rid of the ```IIFE``` and changing it into an ```.then``` chain
 
+This is how I started I read my ```IIFE``` from top to bottom and tried to figure out how I needed to make my ```.then``` chain. The ```IIFE``` was just for the time being a good way to get results in the browser console. But for now I need to rebuild it. This will make my code much more readable if someone is looking into it and I can explain it way easier step-by-step. 
 
+The idea is that the result is passed through the chain of ```.then``` handlers.
+
+1. The initial promise resolves in 1 second ```(*)```,
+2. Then the ```.then``` handler is called ```(**)```.
+3. The value that it returns is passed to the next ```.then``` handler ```(***)```
+4. and so on..
+
+**```IIFE```:** 
+
+<details>
+
+<img width="559" alt="Schermafdruk 2019-11-15 02 04 30" src="https://user-images.githubusercontent.com/40355914/68908658-46812880-074c-11ea-9c09-2da9c3a54227.png">
+
+</details>
+
+**```.then``` chain:** 
+
+<details>
 
 <img width="501" alt="Schermafdruk 2019-11-12 12 36 06" src="https://user-images.githubusercontent.com/40355914/68796924-ea3add80-0653-11ea-9971-3614efb79324.png">
+
+</details>
+
+**Final ```.then``` chain:** 
+
+<details>
+
+<img width="643" alt="Schermafdruk 2019-11-15 02 11 09" src="https://user-images.githubusercontent.com/40355914/68909011-3d448b80-074d-11ea-808d-354ff9ad0416.png">
+
+</details>
+
+
+### RunQuery Fetch function for getting data from API
+
+I needed a ```fetch``` function that helped me get the data from the ```API```. I have done this in frontend applications as well, so I took that piece of code as an example and try to rebuild it into my functional programming project. I found out that whenever I tried to recieve the data I was getting a pending ```response``` and I did not know how to work around this. This was also when I found out I could use a ```IIFE```. This is also how I started my main ```.then``` chain you can just invoke the function and give the url and query as parameters.
+
+**Old runQuery** 
+
+<details>
+
+```javascript
+
+function runQuery(url, query){
+	return fetch(url+'?query='+ encodeURIComponent(query) +'&format=json')
+		.then(res => res.json()) 
+		.then(json => {
+			return json.results.bindings;
+		});
+	}
+
+```
+
+</details>
+
+My new runQuery is an ```async``` function that can be re-used for the different queries I am using in my project. It fetches the url and the query and gets all the data in a ```response``` and turns it into a ```json``` file and saved this in the variable ```json```. At the end of this function it returns the results and when this happens the data can be used outside this function scope.
+
+**New runQuery** 
+
+<details>
+
+```javascript
+
+async function runQuery(url, query){
+	let response = await fetch(url+'?query='+ encodeURIComponent(query) +'&format=json');
+	let json = await response.json();
+	return json.results.bindings;
+}	
+
+```
+
+</details>
+
+### Cleaning the rawContinent data
+
+**Dirty data** 
+
+<details>
+
+<img width="648" alt="Schermafdruk 2019-11-08 12 33 16" src="https://user-images.githubusercontent.com/40355914/68926114-01c5b380-0785-11ea-9d68-aeeecafc6550.png">
+
+</details>
+
+The first step in my ```.then``` chain was to clean up the continent data that I recieved from my main query. So in my functions I needed one that cleans the ```API``` data and I needed this function needs to be dynamic so I could re-use it for all my other queries that I was going to use in this project. So I could just ```invoke``` the clean function and it would automatically clean the data for me. This will be done a couple times in my process.
+
+**Old Cleaning function** 
+
+<details>
+
+```javascript
+
+let cleanResults = []
+        rawResults.forEach(function (rawResult) {
+	for(let key in rawResult) {
+	 	cleanResults.push(rawResult[key].value);
+	}	
+	console.log(rawResults[0].categoryName.value, index);
+});
+
+return cleanResults;
+
+```
+
+In my new cleaning function I also added that It would turn the objectCount into an ```integer``` when it hat the ```datatype``` of an ```integer```. So as results I would get an array with only integers and to get a total count of the objects I needed to ```invoke``` a function for this. This will be explained later in the process.
+
+**New Cleaning Function** 
+
+<details>
+
+```javascript
+
+function cleanData(rawResults) {
+	return rawResults.reduce((cleanResults, rawResult) => {
+		for(let key in rawResult) {
+			if (rawResult[key].datatype === 'http://www.w3.org/2001/XMLSchema#integer') {
+				let parsed = parseInt(rawResult[key].value, 10);
+				cleanResults.push(parsed);
+			} else cleanResults.push(rawResult[key].value);
+		}
+		return cleanResults;	
+	},[]); 
+	
+}
+
+```
+
+</details>
+
+### Creating a mainData array with a object inside of it
+
+### Adding all the category Uri's to mainData
+
+### Making an object of the category array
+
+### Promise chain of looping through query 50+ time (Array with objectCount)
+
+### adding up every objectCount array together from one category
+
+### Making global objectCount of every continent
+
+### Calculating the percentage of every category in a continent.
+
+### Sending it to D3.js
+
+
+
 
 This is how I started I read my ```IIFE``` from top to bottom and tried to figure out how I needed to make my ```.then``` chain. I could just re-use my old functions and if I needed new ones I would make them. I needed to refurb my ```getCategories``` function into a promise. What I did before this was just calling the query in a global variable but now I made it like this so it waits till the function gets called and then it returns a promise.
 
