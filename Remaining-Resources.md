@@ -9,7 +9,7 @@
 
 [Push array into array](https://stackoverflow.com/questions/9005778/javascript-push-array-onto-array-with-for-loop)
 
-[d3.js](http://bl.ocks.org/nbremer/21746a9668ffdf6d8242)
+[Nadieh Bremer’s d3.js Radar chart](http://bl.ocks.org/nbremer/21746a9668ffdf6d8242)
 
 [.then chaining](https://javascript.info/promise-chaining)
 
