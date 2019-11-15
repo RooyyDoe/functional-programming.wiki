@@ -510,15 +510,109 @@ When the ```.then``` function runs and it finishes it will return this
 
 </details>
 
+**```countCategoryResults()``` function**
+
+<details>
+
+function countCategoryResults(results) {
+	return results.reduce((a, b) => a + b, 0);
+}
+
+</details>
 
 
 ### Making global objectCount of every continent
 
+I wanted to have a global count in the continent object. I needed to count up every count of ```continent.category.count``` and return that into a new object in continent. This is how that is going to look like
+
+```javascript
+
+.then((mainData) => mainData.map(continent => {
+	let sum = 0;
+	for (let i = 0; i < continent.categories.length; i++) {
+		sum = continent.categories[i].count + sum;
+
+	}
+	return {
+		categories: continent.categories,
+		uri: continent.uri,
+		count: sum
+	};
+}))
+
+```
+
+**Results of ```.then``` function**
+
+<details>
+
+It will put the ```totalCount``` into the ```sum```
+
+<img width="553" alt="Schermafdruk 2019-11-15 12 23 47" src="https://user-images.githubusercontent.com/40355914/68940244-ecf81880-07a2-11ea-9516-92f6dceebc5d.png">
+
+And here it will turn the value of ```sum``` into count and push it as an object into continent
+
+<img width="568" alt="Schermafdruk 2019-11-15 12 24 00" src="https://user-images.githubusercontent.com/40355914/68940265-f97c7100-07a2-11ea-874b-60dd76e4beaa.png">
+
+</details>
+
 ### Calculating the percentage of every category in a continent.
+
+This is one of the last ```.thens``` in the chain and I want to calculate the percentage of the category count and add a new object into ```continent.categories```. This is of course nested so I need to use two maps to get into the categories and add the percentages when this is calculated
+
+```javascript
+
+.then((mainData) => mainData.map(continent => {
+	for (let i = 0; i < continent.categories.length; i++) {
+		continent.categories[i].percentage = continent.categories[i].count / continent.count;
+	}	
+	continent.categories = continent.categories.map(categories => {
+		return {
+			uri: categories.uri,
+			count: categories.count,
+			percentage: categories.percentage
+		};
+		
+	});
+	return continent;
+}))
+
+
+```
+
+**Results**
+
+<details>
+
+When the for loop is running it will look like this
+
+<img width="647" alt="Schermafdruk 2019-11-15 12 42 25" src="https://user-images.githubusercontent.com/40355914/68941183-68f36000-07a5-11ea-8e30-f7eebab51555.png">
+
+And when test is getting converted to percentage the final data structure will look like this
+
+<img width="602" alt="Schermafdruk 2019-11-15 12 42 36" src="https://user-images.githubusercontent.com/40355914/68941188-6abd2380-07a5-11ea-95d1-9393b4b0996b.png">
+
+</details>
 
 ### Sending it to D3.js
 
+To get it into my d3 code I needed to make an new object where I only put two values in. The name (Uri for now) and the value (Percentage) and then return this so that I could link this to the data variable that is used for the d3 visualization.
 
+```javascript
+
+.then((mainData) => mainData.map(continent => {
+	const test = [];
+	continent.categories = continent.categories.map(categories => {
+		let obj = {
+			axis: categories.uri,
+			value: categories.percentage
+		};
+		test.push(obj); 
+	});
+	return test;	
+}))
+
+```
 
 <img width="762" alt="Schermafdruk 2019-11-12 14 28 20" src="https://user-images.githubusercontent.com/40355914/68802413-2d01b300-065e-11ea-9e8c-0028781e4037.png">
 
