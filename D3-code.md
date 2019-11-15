@@ -32,7 +32,9 @@ radarChart('.radarChart', data, radarChartOptions);
 How the radar chart is setup:
 
 <details>
+
 ```javascript
+
 
 export default function RadarChart(id, data, options) {
 	var cfg = {
