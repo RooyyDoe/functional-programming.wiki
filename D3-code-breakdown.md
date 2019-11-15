@@ -1,4 +1,31 @@
-Everything I have used from d3 is from a tutorial and a copy paste. This is the link I used: [Link](http://bl.ocks.org/nbremer/21746a9668ffdf6d8242)
+# D3.js - Radar Chart or Spider Chart - Adjusted from radar-chart-d3
+
+I am using the library that [Nadieh Bremer](https://bl.ocks.org/nbremer) made for a radar chart. This library is also redesigned through the same person that made it. she wanted to redesign one of her first made d3 libraries and that is the [exact](http://bl.ocks.org/nbremer/21746a9668ffdf6d8242) one I am going to use for my visualization. I will breakdown her code in this file.
+
+### Props of the ```radarChart function()```
+
+This are the main props that are used in the radarChart function. You can change the different elements that are declared here. It is mostly styling and editing for example the witdh and height of the circle.
+
+```javascript
+
+function RadarChart(id, data, options) {
+	var cfg = {
+	 w: 600,		//Width of the circle
+	 h: 600,		//Height of the circle
+	 margin: {top: 20, right: 20, bottom: 20, left: 20}, //The margins of the SVG
+	 levels: 3,		//How many levels or inner circles should there be drawn
+	 maxValue: 0, 		//What is the value that the biggest circle will represent
+	 labelFactor: 1.25, 	//How much farther than the radius of the outer circle should the labels be placed
+	 wrapWidth: 60, 	//The number of pixels after which a label needs to be given a new line
+	 opacityArea: 0.35, 	//The opacity of the area of the blob
+	 dotRadius: 4, 		//The size of the colored circles of each blog
+	 opacityCircles: 0.1, 	//The opacity of the circles of each blob
+	 strokeWidth: 2, 	//The width of the stroke around each blob
+	 roundStrokes: false,	//If true the area and stroke will follow a round path (cardinal-closed)
+	 color: d3.scale.category10()	//Color function
+	};
+
+```
 
 Code I use from this document is: 
 
