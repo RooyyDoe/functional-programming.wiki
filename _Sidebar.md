@@ -11,4 +11,4 @@
 * [D3 code](https://github.com/RooyyDoe/functional-programming/wiki/D3-code)
 ##### **Reflection**
 * [Reflection Course](https://github.com/RooyyDoe/functional-programming/wiki/Reflection-Course)
-* [Remaining Resources](https://github.com/RooyyDoe/functional-programming/wiki/Reflection-Course)
+* [Remaining Resources](https://github.com/RooyyDoe/functional-programming/wiki/Remaining-Resources)
