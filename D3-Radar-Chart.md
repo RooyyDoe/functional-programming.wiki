@@ -10,4 +10,9 @@ After finishing my concept I needed a chart that could show observations of the 
 
 ## Final results
 
-*Still Loading.. *
+After I plotted my code into the radar chart it did not look what I was expecting at all. It doesn't give a good overview of all the continents and how much % every main categories have in these continents. Because the time of cleaning my code and getting the perfect structure for this chart took way to long because I needed to get data from different queries and work with promises. But I started to work on D3 one day before the deadline and used a library that was already made and I did not change anything about it and only uploaded my data into it. I read a couple articles of d3 but nothing big at all. So the d3 of this course is minimal if you compare it with what I did for cleaning my data. I think I miss understood the purpose of this course.
+
+This is the data visualization if I load in my code.
+
+<img width="790" alt="Schermafdruk 2019-11-15 14 21 34" src="https://user-images.githubusercontent.com/40355914/68946427-410af900-07b3-11ea-8b1a-b2ce5fb99a38.png">
+
