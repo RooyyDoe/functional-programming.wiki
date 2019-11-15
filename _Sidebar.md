@@ -8,7 +8,7 @@
   * [Old Data Cleaning](https://github.com/RooyyDoe/functional-programming/wiki/Old-Functional-Programming)
 ##### **D3 Radar Chart**
 * [D3 Radar Chart](https://github.com/RooyyDoe/functional-programming/wiki/D3-Radar-Chart)
-* [D3 code breakdown](https://github.com/RooyyDoe/functional-programming/wiki/D3-code)
+* [D3 code breakdown](https://github.com/RooyyDoe/functional-programming/wiki/D3-code-breakdown)
 ##### **Reflection**
 * [Reflection Course](https://github.com/RooyyDoe/functional-programming/wiki/Reflection-Course)
 * [Remaining Resources](https://github.com/RooyyDoe/functional-programming/wiki/Remaining-Resources)
