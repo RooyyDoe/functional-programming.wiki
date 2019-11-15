@@ -1,4 +1,4 @@
-This are the first steps I made into this course and this all changed when I got further into the coding and saw what I actually needed.
+These are the first steps I made into this course and this all changed when I got further into the coding and saw what I actually needed.
 
 - [x] Create a JS file and put every query into a variable
 - [x] Re-build my old fetch function to an async function
@@ -53,7 +53,7 @@ function runQuery(url, query){
 
 ### Making use of IIFE for testing
 
-I needed to work around this and started converting my query into a **async await** function. On this way my code was more readable and [Thijs Spijker](https://github.com/iSirThijs) Explained that I could use IIFE to Immediately Invoked Function Expression. (Runs as soon as it is defined). 
+I needed to work around this and started converting my query into a **async await** function. In this way my code was more readable and [Thijs Spijker](https://github.com/iSirThijs) explained that I could use IIFE to Immediately Invoked Function Expression. (Runs as soon as it is defined). 
 
 ```javascript
 
@@ -75,7 +75,7 @@ async function runQuery(url, query){
 
 ```
 
-It isn't possible to invoke an async function on top level code and await can't be used inside a normal function. This is mainly to test if my functions are working. When I have written down all my functions and I have cleaned my data on the exact way I want it, I want to rewrite this and make it a normal Async function instead of a IIFE.
+It isn't possible to invoke an async function on top level code and await can't be used inside a normal function. This is mainly to test if my functions are working. When I have written down all my functions and I have cleaned my data the exact way I want it, I want to rewrite this and make it a normal Async function instead of an IIFE.
 
 Results:
 <details>
@@ -105,7 +105,7 @@ Now I needed to clean up my data so I would get an array full with every URI of 
 
 ### Adding if statement to turn string into integer when datatype is integer.
 
-So when this did not work how I wanted it too. I found out Reduce did exactly what I needed. This method executes a reducer function on every element of the array and resulting in a single output value. As initialValue I added an empty array that will get filled with all the cleaned values out of the rawData.
+So when this did not work how I wanted it too. I found out Reduce did exactly what I needed. This method executes a reducer function on every element of the array and resulting in a single output value. As initial value I added an empty array that will get filled with all the cleaned values out of the rawData.
 
 ```javascript
 
@@ -138,9 +138,9 @@ function cleanData(rawResults) {
 
 ### Creating a function that counts up the objects to one integer.
 
-This function takes every key in the object and of this key it will put the value into a new array (cleanResults). This function can be Re-used on every query that I have, but I also needed to build in a if statement in the for loop. I will get back on this later in the progress when I am starting to count up all the category objects.
+This function takes every key in the object and of this key it will put the value into a new array (cleanResults). This function can be re-used on every query that I have, but I also needed to build-in an if statement in the for loop. I will get back on this later in the progress when I am starting to count up all the category objects.
 
-I wanted to look if it was possible to count up all the objects to a total value for this I made another Reducer function and used the example on the reducer MDN page where they use a reducer function to count up different value in an array. Because I already made this it went pretty easy and had no problems except it only made an array and not a integer.
+I wanted to look if it was possible to count up all the objects to a total value. For this I made another Reducer function and used the example on the reducer MDN page where they use a reducer function to count up different values in an array. Because I already made this it went pretty easy and I had no problems except it only made an array and not a integer.
 
 ```javascript
 
@@ -177,11 +177,11 @@ SELECT (COUNT(?category) AS ?categoryAmount) WHERE {
 
 </details>
 
-I needed to turn the string into an integer with ```parseInt``` and this is where I used the if statement in cleaningData code. It checks if there is a ```key.value``` with datatype and then if it sees that there is an integer in this datatype it changes it into a integer instead of a string and then adds it into a new array. When this is done the countUp function will run over this and add up every integer in this array and make a final value and show this.
+I needed to turn the string into an integer with ```parseInt``` and this is where I used the if statement in cleaningData code. It checks if there is a ```key.value``` with datatype and then if it sees that there is an integer in this datatype it changes it into an integer instead of a string and then adds it into a new array. When this is done the countUp function will run over this and add up every integer in this array and make a final value and show this.
 
 <img width="537" alt="Schermafdruk 2019-11-08 13 21 59" src="https://user-images.githubusercontent.com/40355914/68476368-c5490380-022a-11ea-8ea4-d905bdc015d2.png">
 
-After doing this I want to loop through a query and show all the link all the value to each other. I was trying to do this with ```template literals``` [Thijs Spijker](https://github.com/iSirThijs) showed me how this worked and how I could use this. At first I needed to make a foreach that looped trough the continents and inside this another ```foreach``` that looped through every category.
+After doing this I want to loop through a query and link all the values to each other. I was trying to do this with ```template literals``` [Thijs Spijker](https://github.com/iSirThijs) showed me how this worked and how I could use this. At first I needed to make a foreach that looped trough the continents and inside this another ```foreach``` that looped through every category.
 
 ```javascript
 
