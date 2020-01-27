@@ -6,8 +6,10 @@
 * [SparQL Queries](https://github.com/RooyyDoe/functional-programming/wiki/Sparql-queries)
 * [Functional Data Cleaning](https://github.com/RooyyDoe/functional-programming/wiki/Functional-data-cleaning)
   * [Old Data Cleaning](https://github.com/RooyyDoe/functional-programming/wiki/Old-Functional-Programming)
+* [ES6 Modules](https://github.com/RooyyDoe/functional-programming/wiki/ES6-Modules)
 ##### **D3 Radar Chart**
 * [D3 Radar Chart](https://github.com/RooyyDoe/functional-programming/wiki/D3-Radar-Chart)
+* [D3 Usage](https://github.com/RooyyDoe/functional-programming/wiki/D3-Usage)
 * [D3 code breakdown](https://github.com/RooyyDoe/functional-programming/wiki/D3-code-breakdown)
 ##### **Reflection**
 * [Reflection Course](https://github.com/RooyyDoe/functional-programming/wiki/Reflection-Course)
