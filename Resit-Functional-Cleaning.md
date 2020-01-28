@@ -204,11 +204,10 @@ A lot of the chain works exactly the same as it did before so you will be able t
 
 There are different ways you can use ES6 Modules to structure your code. You can make separate files for every new function you make this would be useful when you have a big project and have more then one developer working on the code. I choose to structure my code into four files, one main file(`.then` chain), another file for fetching the API calls(`getData.js`), a file where I have all the functions(`cleanfunction.js`) and the last file for everything related to `d3.js`
 
-**Main.js**
-
 <details>
+<summary>Main.js</summary>
 
-```
+```javascript
 
 import getData from './modules/getData.js';
 import clean from './modules/cleaningFunctions.js';
@@ -260,11 +259,10 @@ getData(ContinentQuery)
 
 </details>
 
-**getData.js**
-
 <details>
+<summary>getData.js</summary>
 
-```
+```javascript
 
 const url = 'https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-33/sparql';
 
@@ -285,11 +283,10 @@ export default async function getData(query){
 
 </details>
 
-**cleaningFunctions.js**
-
 <details>
+<summary>cleaningFunctions.js</summary>
 
-```
+```javascript
 
 import getData from './getData.js';
 
@@ -464,14 +461,104 @@ function countCategoryResults(results) {
 
 </details>
 
-**radarChart.js**
+
 
 <details>
+<summary>radarChart.js</summary>
 
-```
+```javascript
 
 ```
 
 </details>
 
 ### Refactoring dirty code
+
+I needed to be more consistent with my code and try to keep a code standard. In my old code I made two functions that used `ES5 javascript` instead of `ES6 javascript` When I was working on the structure of my files I also have refactored these functions and made them work again.
+
+#### .then((totalObjects) => clean.totalObjects(totalObjects))
+
+In my old function I used a `for` loop to get a `sum` of all the category item counts of one continent. It would loop through every category and take the `count` of this and add them up and put the value into the `variable` sum. This would then be returned to the new `object`.
+
+<details> 
+<summary> Old code </summary>
+
+```javascript
+	.then((mainData) => mainData.map(continent => {
+		let sum = 0;
+		for (let i = 0; i < continent.categories.length; i++) {
+			sum = continent.categories[i].count + sum;
+
+		}
+		return {
+			categories: continent.categories,
+			uri: continent.uri,
+			count: sum
+		};
+	}))
+```
+
+</details>
+
+In the new function I am making use of `.reduce` that gets all the count `values` and adds them up and puts the results into the `variable` count and then returns it to the new `object`. 
+
+<details> 
+<summary> New code </summary>
+
+```javascript
+function totalObjects(mainData) {
+	return mainData.map(continent => {
+		let count = continent.categories.reduce((count, cur) => count += cur.count ,0);
+		continent.count = count;
+		return continent;
+	});
+}
+```
+
+</details>
+
+#### .then((percentageOfCount) => clean.calcPercentage(percentageOfCount))
+
+In this function I am doing exactly the same as I did before. I am making a `for` loop that goes through every category and then it will calculate the percentage of every `categories.count` and divide it by the `total.count` of that continent. This value will get returned in the new `object`
+
+<details> 
+<summary> Old code </summary>
+
+```javascript
+.then((mainData) => mainData.map(continent => {
+		for (let i = 0; i < continent.categories.length; i++) {
+			continent.categories[i].percentage = continent.categories[i].count / continent.count;
+		}	
+		continent.categories = continent.categories.map(categories => {
+			return {
+				uri: categories.uri,
+				count: categories.count,
+				percentage: categories.percentage
+			};
+		
+		});
+		return continent;
+	}))
+```
+
+</details>
+
+In the new function I am making use of `.forEach` that will go through all the categories and makes a calculation to get the percentage of every `category.count` and then returns this value in the new `object`
+
+<details> 
+<summary> New code </summary>
+
+```javascript
+function calcPercentage(mainData) {
+	return mainData.map(continent => {
+		continent.categories.forEach((category) => {
+			category.percentage = category.count / continent.count; 
+		});
+		return continent;
+	});
+}
+```
+
+</details>
+
+
