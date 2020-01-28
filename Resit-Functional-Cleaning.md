@@ -143,17 +143,6 @@ runQuery(url, ContinentQuery)
 
 </details>
 
-- [ ] **.then(RawContinent)** => Cleans the `RawContinents` data and puts it into an `array[]`
-- [ ] **.then(filteringEmptyData)** => Removes the continents that have no objects.
-- [ ] **.then(ContinentData)** => The start of structuring a new `object` (mainData)
-- [ ] **.then(allCategoryData)** => Getting all the `mainCategories` and add them to the new `object`
-- [ ] **.then(objectCount)** => Getting the total `count` of the items out of every category
-- [ ] **.then(objects)** => Adding the `items` count to every category in the new `object`
-- [ ] **.then(totalObjects)** => Calculating how much items there are in every continent and add them to the new `object`
-- [ ] **.then(percentageOfCount)** => Calculating how much percentage each category is of the `totalObjects`
-- [ ] **.then(data)** => Making the data perfect for `D3.js`
-- [ ] **.then(cleanData)** => Sending the data to `D3.js`
-
 New `.then` chain:
 
 <details>
@@ -197,6 +186,17 @@ getData(ContinentQuery)
 ```
 
 </details>
+
+- [ ] **.then(RawContinent)** => Cleans the `RawContinents` data and puts it into an `array[]`
+- [ ] **.then(filteringEmptyData)** => Removes the continents that have no objects.
+- [ ] **.then(ContinentData)** => The start of structuring a new `object` (mainData)
+- [ ] **.then(allCategoryData)** => Getting all the `mainCategories` and add them to the new `object`
+- [ ] **.then(objectCount)** => Getting the total `count` of the items out of every category
+- [ ] **.then(objects)** => Adding the `items` count to every category in the new `object`
+- [ ] **.then(totalObjects)** => Calculating how much items there are in every continent and add them to the new `object`
+- [ ] **.then(percentageOfCount)** => Calculating how much percentage each category is of the `totalObjects`
+- [ ] **.then(data)** => Making the data perfect for `D3.js`
+- [ ] **.then(cleanData)** => Sending the data to `D3.js`
 
 ## ES6 Modules
 
