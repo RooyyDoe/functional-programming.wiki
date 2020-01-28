@@ -7,6 +7,7 @@
 * [Functional Data Cleaning](https://github.com/RooyyDoe/functional-programming/wiki/Functional-data-cleaning)
   * [Old Data Cleaning](https://github.com/RooyyDoe/functional-programming/wiki/Old-Functional-Programming)
 * [ES6 Modules](https://github.com/RooyyDoe/functional-programming/wiki/ES6-Modules)
+* [Functional Data Cleaning](https://github.com/RooyyDoe/functional-programming/wiki/Resit-Functional-Cleaning)
 ##### **D3 Radar Chart**
 * [D3 Radar Chart](https://github.com/RooyyDoe/functional-programming/wiki/D3-Radar-Chart)
 * [D3 Usage](https://github.com/RooyyDoe/functional-programming/wiki/D3-Usage)
