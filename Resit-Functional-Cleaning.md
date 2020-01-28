@@ -198,6 +198,10 @@ getData(ContinentQuery)
 - [ ] **.then(data)** => Making the data perfect for `D3.js`
 - [ ] **.then(cleanData)** => Sending the data to `D3.js`
 
+A lot of the chain works exactly the same as it did before so you will be able to read this here [OLD CHAIN](https://github.com/RooyyDoe/functional-programming/wiki/Functional-data-cleaning) I will explain my new functions and everything I have changed later in this page.
+
+
+
 ## ES6 Modules
 
 I separated my code into four files 
