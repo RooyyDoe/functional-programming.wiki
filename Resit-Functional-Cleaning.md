@@ -187,7 +187,7 @@ getData(ContinentQuery)
 
 </details>
 
-### Working off
+### Explained
 
 - [ ] **.then(RawContinent)** => Cleans the `RawContinents` data and puts it into an `array[]`
 - [ ] **.then(filteringEmptyData)** => Removes the continents that have no items.
