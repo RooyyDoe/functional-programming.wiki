@@ -560,5 +560,3 @@ function calcPercentage(mainData) {
 ```
 
 </details>
-
-
