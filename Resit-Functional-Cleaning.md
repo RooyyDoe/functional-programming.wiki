@@ -560,3 +560,53 @@ function calcPercentage(mainData) {
 ```
 
 </details>
+
+### Names of categories
+
+At my first version I only had the `uri` of the categories available to use in my `radarChart` but I also wanted the names so it would look better on the screen. First I made a new `sparql query` that would get the `uri` of the categories but also the `names`.
+
+<details>
+<summary> Sparql function </summary>
+
+```javascript
+function getCategories() {
+	return new Promise(async(resolve) => {
+		const categoryQuery = `
+		SELECT ?superCategory ?categoryName WHERE {
+				<https://hdl.handle.net/20.500.11840/termmaster2802> skos:narrower ?superCategory .
+				?superCategory skos:prefLabel ?categoryName .
+		}`;
+
+		getData(categoryQuery)
+			// .then((data) => console.log(data))
+			.then((rawCategoryData) => cleanCategoryData(rawCategoryData))
+			// .then((cleanCategoryData => combineContinentWithCategory(continentUriArray, cleanCategoryData)))
+			.then((cleanResults) => resolve(cleanResults));
+	});
+}
+```
+
+</details>
+
+I needed also a new cleaning function that would clean the rawResults and then push the `uri` and the `names` into the new `object` so that the names can be used for the visualization in `d3.js`
+
+I am using `.reduce` to get every category that there is in the `rawResults` and then push them into a new `array`. this array will then be re-used in a function of the `.then` chain.
+
+<details>
+<summary>cleanCategoryData()</summary>
+
+```
+
+function cleanCategoryData(rawResults) {
+	return rawResults.reduce((cleanResults, rawResult) => {
+		cleanResults.push({uri: rawResult.superCategory.value, name: rawResult.categoryName.value})
+		return cleanResults;	
+	},[]); 
+	
+}
+
+```
+
+</details>
+
+
