@@ -4,6 +4,7 @@ Also look at my D3.js [code breakdown](https://github.com/RooyyDoe/functional-pr
 
 ### Nadieh Bremer (radarChart)
 
+I am using the library that Nadieh Bremer made for a [radarChart](http://bl.ocks.org/nbremer/21746a9668ffdf6d8242) I will adjust this d3 code to make it more of my own and figure out how this radarChart actually works and how I can work with it.
 
 ### radarChart data format
 
