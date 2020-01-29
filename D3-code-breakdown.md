@@ -578,8 +578,6 @@ blobWrapper
 <details> 
 <summary> background blobs</summary>
 
-```javascript
-
 > `.append('path')` This is adding a path in the HTML
 
 > `.attr('class', 'radarArea')` Adds a class `radarArea` to every blobWrapper
@@ -587,6 +585,8 @@ blobWrapper
 > `.attr('d', (d, i) => {}` Will give all the SVG coordinates so that the blob background can be created.
 
 > `.style('fill', (d, i) => {}` Gives every blob an unique color out of `d3.scale.category10()` in the props. This is a ColorScheme, there is also a possibility to create ur own when you give through the options as a parameter.
+
+```javascript
 
 blobWrapper
 	.append('path')
@@ -668,6 +668,8 @@ blobWrapper.append('path')
 
 ### Append the circles
 
+This part of the code creates the circles and puts them in the HTML. when this runs the visualization will be visible to look at in the browser.
+
 ```javascript
 
 blobWrapper.selectAll('.radarCircle')
@@ -689,3 +691,21 @@ blobWrapper.selectAll('.radarCircle')
 	.style('fill-opacity', 0.8);
 
 ```
+
+At first all the classes `.radarCircle` will be selected (at the time this will not be created yet)
+
+> `.data((d, i) =>  {}` Links the data 
+
+> `.enter().append('circle')` Makes for every data element a circle
+
+> `.attr('class', 'radarCircle')` Adds to every circle a class `radarCircle`
+
+> `.attr('r', cfg.dotRadius)` Gives every blob a radius that has been divined in the props.
+
+> `.attr('cx', (d, i) =>  {}` gives the blob-dot an x coordinate (this is the x coordinate for the center point / radius) value is calculated by rScale()
+
+> `.attr('cy', (d, i) =>  {}` gives the blob-dot an y coordinate (this is the y coordinate for the center point / radius) value is calculated by rScale()
+
+> `.style('fill', (d, i, j) =>  {}` Gives the blob-dots the same color as the line and inside of the blob so everything looks the same and fits together.
+
+> `.style('fill-opacity', 0.8);` Adds a `opacity` of `0.8` to the blob-dots.
