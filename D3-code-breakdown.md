@@ -129,271 +129,408 @@ let allAxis = (data[0].map( (i) => {
 
 </details>
 
-### Create the container SVG and g
+***
+
+### Radius Scale
+
+the `d3.scale.linear()` method is used to evenly divide value over a specified length. it needs the `.range` and the `.domain` they both need a min and max value to calculate the scale of the visualization. `.range` takes the radius value that is calculated above here as max. and `.domain` takes the maxValue as the max. in both cases the min value is `0`
 
 ```javascript
 
-	//Remove whatever chart with the same id/class was present before
-	d3.select(id).select("svg").remove();
-	
-	//Initiate the radar chart SVG
-	var svg = d3.select(id).append("svg")
-			.attr("width",  cfg.w + cfg.margin.left + cfg.margin.right)
-			.attr("height", cfg.h + cfg.margin.top + cfg.margin.bottom)
-			.attr("class", "radar"+id);
-	//Append a g element		
-	var g = svg.append("g")
-			.attr("transform", "translate(" + (cfg.w/2 + cfg.margin.left) + "," + (cfg.h/2 + cfg.margin.top) + ")");
+let rScale = d3.scale.linear()
+	.range([0, radius])
+	.domain([0, maxValue]);
 
 ```
 
-### Glow filter for some extra
+***
+
+### Removes chart
+
+Removes the chart if there is one on the screen and you reload. So that there will not be two visualization on top of each other.
 
 ```javascript
 
-var filter = g.append('defs').append('filter').attr('id','glow'),
-		feGaussianBlur = filter.append('feGaussianBlur').attr('stdDeviation','2.5').attr('result','coloredBlur'),
-		feMerge = filter.append('feMerge'),
-		feMergeNode_1 = feMerge.append('feMergeNode').attr('in','coloredBlur'),
-		feMergeNode_2 = feMerge.append('feMergeNode').attr('in','SourceGraphic');
+d3.select(id).select('svg').remove();
 
 ```
 
-### Draw the Circular grid
+it selects the element were the svg is placed in. it will look if there is an `svg` element in this main element and invokes `.remove();` on this will be done every time the page gets refreshed.
+
+***
+
+### Initiate the radarChart
+
+In this part of the code it will select the `id` element in HTML and append a `svg` into this and it adds different `.attr` these attributes will add the *width*, *height* to the `svg` and give it a new class `radar`
 
 ```javascript
 
-//Wrapper for the grid & axes
-	var axisGrid = g.append("g").attr("class", "axisWrapper");
-	
-	//Draw the background circles
-	axisGrid.selectAll(".levels")
-	   .data(d3.range(1,(cfg.levels+1)).reverse())
-	   .enter()
-		.append("circle")
-		.attr("class", "gridCircle")
-		.attr("r", function(d, i){return radius/cfg.levels*d;})
-		.style("fill", "#CDCDCD")
-		.style("stroke", "#CDCDCD")
-		.style("fill-opacity", cfg.opacityCircles)
-		.style("filter" , "url(#glow)");
-
-	//Text indicating at what % each level is
-	axisGrid.selectAll(".axisLabel")
-	   .data(d3.range(1,(cfg.levels+1)).reverse())
-	   .enter().append("text")
-	   .attr("class", "axisLabel")
-	   .attr("x", 4)
-	   .attr("y", function(d){return -d*radius/cfg.levels;})
-	   .attr("dy", "0.4em")
-	   .style("font-size", "10px")
-	   .attr("fill", "#737373")
-	   .text(function(d,i) { return Format(maxValue * d/cfg.levels); });
+let svg = d3.select(id).append('svg')
+	.attr('width', cfg.w + cfg.margin.left + cfg.margin.right)
+	.attr('height', cfg.h + cfg.margin.top + cfg.margin.bottom)
+	.attr('class', 'radar' + id);
 
 ```
 
-### Draw the axes
+***
+
+### Creating groups
+
+In this part of the code we will be adding a `g` element to the svg group. we also will be adding a `transform` attribute to this element. This attribute will ensure that the g element and the children will be moved to the center of the screen. If you don't do this the visualization will be at the left corner of your screen.
 
 ```javascript
 
-	//Create the straight lines radiating outward from the center
-	var axis = axisGrid.selectAll(".axis")
-		.data(allAxis)
-		.enter()
-		.append("g")
-		.attr("class", "axis");
-	//Append the lines
-	axis.append("line")
-		.attr("x1", 0)
-		.attr("y1", 0)
-		.attr("x2", function(d, i){ return rScale(maxValue*1.1) * Math.cos(angleSlice*i - Math.PI/2); })
-		.attr("y2", function(d, i){ return rScale(maxValue*1.1) * Math.sin(angleSlice*i - Math.PI/2); })
-		.attr("class", "line")
-		.style("stroke", "white")
-		.style("stroke-width", "2px");
-
-	//Append the labels at each axis
-	axis.append("text")
-		.attr("class", "legend")
-		.style("font-size", "11px")
-		.attr("text-anchor", "middle")
-		.attr("dy", "0.35em")
-		.attr("x", function(d, i){ return rScale(maxValue * cfg.labelFactor) * Math.cos(angleSlice*i - Math.PI/2); })
-		.attr("y", function(d, i){ return rScale(maxValue * cfg.labelFactor) * Math.sin(angleSlice*i - Math.PI/2); })
-		.text(function(d){return d})
-		.call(wrap, cfg.wrapWidth);
+let g = svg.append('g')
+    .attr('transform', 'translate(' + (cfg.w / 2 + cfg.margin.left) + ',' + (cfg.h / 2 + cfg.margin.top) + ')');
 
 ```
 
-### Draw the radar chart blobs  
+> width / 2 + margin-left ( 1200 / 2 + 40 = **640**)
+
+> height / 2 + margin-top ( 520 / 2 + 40 = **300**)
+
+***
+
+### Glowing radarChart 
+
+In this part of the code there is a variable made `filter`. The 'defs' element gets added to the `g` element and after that the `filter` element will be appended to `defs` and will also be getting an id `glow`. there are different filters added to the `filter` element. These four filter elements will style the circles lines and give them a nice glowing effect.
 
 ```javascript
 
-//The radial line function
-	var radarLine = d3.svg.line.radial()
-		.interpolate("linear-closed")
-		.radius(function(d) { return rScale(d.value); })
-		.angle(function(d,i) {	return i*angleSlice; });
-		
-	if(cfg.roundStrokes) {
-		radarLine.interpolate("cardinal-closed");
-	}
-				
-	//Create a wrapper for the blobs	
-	var blobWrapper = g.selectAll(".radarWrapper")
-		.data(data)
-		.enter().append("g")
-		.attr("class", "radarWrapper");
-			
-	//Append the backgrounds	
-	blobWrapper
-		.append("path")
-		.attr("class", "radarArea")
-		.attr("d", function(d,i) { return radarLine(d); })
-		.style("fill", function(d,i) { return cfg.color(i); })
-		.style("fill-opacity", cfg.opacityArea)
-		.on('mouseover', function (d,i){
-			//Dim all blobs
-			d3.selectAll(".radarArea")
-				.transition().duration(200)
-				.style("fill-opacity", 0.1); 
-			//Bring back the hovered over blob
-			d3.select(this)
-				.transition().duration(200)
-				.style("fill-opacity", 0.7);	
-		})
-		.on('mouseout', function(){
-			//Bring back all blobs
-			d3.selectAll(".radarArea")
-				.transition().duration(200)
-				.style("fill-opacity", cfg.opacityArea);
-		});
-		
-	//Create the outlines	
-	blobWrapper.append("path")
-		.attr("class", "radarStroke")
-		.attr("d", function(d,i) { return radarLine(d); })
-		.style("stroke-width", cfg.strokeWidth + "px")
-		.style("stroke", function(d,i) { return cfg.color(i); })
-		.style("fill", "none")
-		.style("filter" , "url(#glow)");		
-	
-	//Append the circles
-	blobWrapper.selectAll(".radarCircle")
-		.data(function(d,i) { return d; })
-		.enter().append("circle")
-		.attr("class", "radarCircle")
-		.attr("r", cfg.dotRadius)
-		.attr("cx", function(d,i){ return rScale(d.value) * Math.cos(angleSlice*i - Math.PI/2); })
-		.attr("cy", function(d,i){ return rScale(d.value) * Math.sin(angleSlice*i - Math.PI/2); })
-		.style("fill", function(d,i,j) { return cfg.color(j); })
-		.style("fill-opacity", 0.8);
+let filter = g.append('defs').append('filter').attr('id', 'glow'),
+	feGaussianBlur = filter.append('feGaussianBlur').attr('stdDeviation', '2.5').attr('result', 'coloredBlur'),
+	feMerge = filter.append('feMerge'),
+	feMergeNode_1 = feMerge.append('feMergeNode').attr('in', 'coloredBlur'),
+	feMergeNode_2 = feMerge.append('feMergeNode').attr('in', 'SourceGraphic');
 
 ```
 
-### Append invisible circles for tooltip
+***
+
+### Axis grid
+
+There is a variable `axisGrid` made and the `g` element will be selected and there will be added a new `g` element nested inside with a class `axisWrapper`.
 
 ```javascript
 
-//Wrapper for the invisible circles on top
-	var blobCircleWrapper = g.selectAll(".radarCircleWrapper")
-		.data(data)
-		.enter().append("g")
-		.attr("class", "radarCircleWrapper");
-		
-	//Append a set of invisible circles on top for the mouseover pop-up
-	blobCircleWrapper.selectAll(".radarInvisibleCircle")
-		.data(function(d,i) { return d; })
-		.enter().append("circle")
-		.attr("class", "radarInvisibleCircle")
-		.attr("r", cfg.dotRadius*1.5)
-		.attr("cx", function(d,i){ return rScale(d.value) * Math.cos(angleSlice*i - Math.PI/2); })
-		.attr("cy", function(d,i){ return rScale(d.value) * Math.sin(angleSlice*i - Math.PI/2); })
-		.style("fill", "none")
-		.style("pointer-events", "all")
-		.on("mouseover", function(d,i) {
-			newX =  parseFloat(d3.select(this).attr('cx')) - 10;
-			newY =  parseFloat(d3.select(this).attr('cy')) - 10;
-					
-			tooltip
-				.attr('x', newX)
-				.attr('y', newY)
-				.text(Format(d.value))
-				.transition().duration(200)
-				.style('opacity', 1);
-		})
-		.on("mouseout", function(){
-			tooltip.transition().duration(200)
-				.style("opacity", 0);
-		});
-		
-	//Set up the small tooltip for when you hover over a circle
-	var tooltip = g.append("text")
-		.attr("class", "tooltip")
-		.style("opacity", 0);
+let axisGrid = g.append('g').attr('class', 'axisWrapper');
 
 ```
 
-### Helper Function
+### Drawing the background of the circles
+
+Here we select the variable `axisGrid` and select all the `.levels` these are not yet existing. this part of code will draw all the circles based on the levels.
 
 ```javascript
 
-function wrap(text, width) {
-	  text.each(function() {
-		var text = d3.select(this),
-			words = text.text().split(/\s+/).reverse(),
-			word,
-			line = [],
-			lineNumber = 0,
-			lineHeight = 1.4, // ems
-			y = text.attr("y"),
-			x = text.attr("x"),
-			dy = parseFloat(text.attr("dy")),
-			tspan = text.text(null).append("tspan").attr("x", x).attr("y", y).attr("dy", dy + "em");
-			
-		while (word = words.pop()) {
-		  line.push(word);
-		  tspan.text(line.join(" "));
-		  if (tspan.node().getComputedTextLength() > width) {
-			line.pop();
-			tspan.text(line.join(" "));
-			line = [word];
-			tspan = text.append("tspan").attr("x", x).attr("y", y).attr("dy", ++lineNumber * lineHeight + dy + "em").text(word);
-		  }
-		}
-	  });
-	}
+axisGrid.selectAll('.levels')
+	.data(d3.range(1, (cfg.levels + 1)).reverse())
+	.enter()
+	.append('circle')
+	.attr('class', 'gridCircle')
+	.attr('r', (d) => {
+		return radius / cfg.levels * d;
+	})
+	.style('fill', '#DFE4F5')
+	.style('stroke', '#4A4B4E')
+	.style('fill-opacity', cfg.opacityCircles)
+	.style('filter', 'url(#glow)');
 
 ```
 
-### Code that works with the library in ```main.js```
+<details> 
+<summary>Draw Circles</summary>
 
-This is the code that I needed to load in my data. When I had cleaned my query data I needed to assign cleanData to the variable ```data```. When I did this I finally got my results on the page and found out that this chart wasn't the right chart for my cleanedData.
+It selects all the circles (`.levels`) these are not existing yet. the data is getting a range and always starts at 1 and goes to 6 At the end it reverses the range. then the `.enter()` function will run and after that it will append all the circles. it will go through all `.levels` one by one.
 
+```
+axisGrid.selectAll('.levels')
+	.data(d3.range(1, (cfg.levels + 1)).reverse())
+	.enter()
+	.append('circle')
+```
 
-```javascript
+Every time a level will be made it gets different attributes added to it. 
 
-const data = cleanData;
-// console.log('data', data)
-		
-		
-const margin = {top: 100, right: 100, bottom: 100, left: 100},
-	width = Math.min(700, window.innerWidth - 10) - margin.left - margin.right,
-	height = Math.min(width, window.innerHeight - margin.top - margin.bottom - 20);
-		
-const color = d3.scale.ordinal()
-	.range(['#EDC951','#CC333F','#00A0B0', '#002533', '#4D5B23']);
-		
-const radarChartOptions = {
-	w: width,
-	h: height,
-	margin: margin,
-	maxValue: 0.5,
-	levels: 7,
-	color: color
-};
-//Call function to draw the Radar chart
-radarChart('.radarChart', data, radarChartOptions);
+* Every circle gets the class `gridCircle` added to it
+* The size of the rings, depends on the value of the current level per loop (this runs from 6 to 1, so the circles gets smaller every time)
+* Every circle gets filled with a color
+* Every circle gets a stroke with a color
+* Every circle gets a opacity that is declared in the props of `cfg`
+* Every circle gets a divined filter added to get the glow.
+
+```
+
+.attr('class', 'gridCircle')
+.attr('r', (d) => {
+	return radius / cfg.levels * d;
 })
+.style('fill', '#DFE4F5')
+.style('stroke', '#4A4B4E')
+.style('fill-opacity', cfg.opacityCircles)
+.style('filter', 'url(#glow)');
+
+```
+
+This part of the code will be repeated till all the `.levels` are done so it will create 6 circles at the end and all of them have a different radius.
+
+</details>
+
+***
+
+### Percentage text
+
+In this part of the code the % text will be made that is aligned from the first circle to the top circle. this will be depending on how big the maxValue is. So the highest % will be: **0.4842694561989119** (48%)
+
+```javascript
+
+axisGrid.selectAll('.axisLabel')
+	.data(d3.range(1, (cfg.levels + 1)).reverse())
+	.enter()
+	.append('text')
+	.attr('class', 'axisLabel')
+	.attr('x', 4)
+	.attr('y', (d) => {
+		return -d * radius / cfg.levels;
+	})
+	.attr('dy', '1.2em')
+	.style('font-size', '10px')
+	.attr('fill', '#A7AAB2')
+	.text((d) => {
+		return Format(maxValue * d / cfg.levels);
+	});
+
+```
+
+<details> 
+<summary> Percentage Text </summary>
+
+In this piece of code will happen the exact same as it did above. It selects all the `.axisLabel` _(They are not yet divined)_ Then it looks how many circles are created and appends text to these circles. it also reverses it because it needs to be the same as how the circles are created.
+
+```
+axisGrid.selectAll('.axisLabel')
+	.data(d3.range(1, (cfg.levels + 1)).reverse())
+	.enter()
+	.append('text')
+```
+
+* Every text element gets the class `axisLabel` added to it
+* Every text element gets the x attribute with the value of 4
+* Every text element gets the y attribute this value depends on the radius that have been declared in the top code. example: (-1 [-1, -2, -3, -4] * 260 / 4) = -65) So the list will be: **-65, -130, -195, -260**
+* Every text element gets a `dy` attribute this is the place the text will be on the y-as.
+* Every text element gets a `font-size` of 10px
+* Every text element gets filled with a color
+* Every text element gets the calculated value that will be calculated like this: (maxValue * d / cfg.levels)
+
+> ( 0.48 * 1 / 4 = 0.12, 0.48 * 2 / 4 = 0.24, 0.48 * 3 / 4 = 0.36, 0.48 * 4 / 4 = 0.48)
+
+This will be turned into % because we have given the format in the props. 
+
+```
+.attr('class', 'axisLabel')
+.attr('x', 4)
+.attr('y', (d) => {
+	return -d * radius / cfg.levels;
+})
+.attr('dy', '1.2em')
+.style('font-size', '10px')
+.attr('fill', '#A7AAB2')
+.text((d) => {
+	return Format(maxValue * d / cfg.levels);
+});
+```
+
+</details>
+
+***
+
+### Create Axis(es)
+
+In this part of the code the elements with an 'axis' class are selected (these do not yet exist at the moment)
+
+```javascript
+
+let axis = axisGrid.selectAll('.axis')
+	.data(allAxis)
+	.enter()
+	.append('g')
+	.attr('class', 'axis');
+
+```
+
+<details> 
+<summary> create axis </summary>
+
+> `.data(allAxis)` selects all the axis that are given data that is delivered to d3.
+> `.enter()` gets all the 19 data array items en loops through them
+> `.append('g')` It appends a g element to every item that is in the array.
+> `.attr('class', 'axis');` It gives every `g` element a `axis` class.
+
+
+</details>
+
+***
+
+### Add Lines
+
+```javascript
+
+axis.append('line')
+	.attr('x1', 0)
+	.attr('y1', 0)
+	.attr('x2', (d, i) => {
+		return rScale(maxValue * 1.1) * Math.cos(angleSlice * i - Math.PI / 2);
+	})
+	.attr('y2', (d, i) => {
+		return rScale(maxValue * 1.1) * Math.sin(angleSlice * i - Math.PI / 2);
+	})
+	.attr('class', 'line')
+	.style('stroke', '#B0B4C1')
+	.style('stroke-width', '1px');
+
+```
+
+***
+
+### Labels for all the axis
+
+```javascript
+
+axis.append('text')
+	.attr('class', 'legend')
+	.style('font-size', '11px')
+	.attr('text-anchor', 'middle')
+	.attr('x', (d, i) => {
+		return rScale(maxValue * cfg.labelFactor) * Math.cos(angleSlice * i - Math.PI / 2);
+	})
+	.attr('y', (d, i) => {
+		return rScale(maxValue * cfg.labelFactor) * Math.sin(angleSlice * i - Math.PI / 2);
+	})
+	.text((d) =>   {
+		return d;
+	});
+
+```
+
+***
+
+### Radial line
+
+```javascript
+
+let radarLine = d3.svg.line.radial()
+	.interpolate('linear-closed')
+	.radius((d) => {
+		return rScale(d.value);
+	})
+	.angle((d, i) => {
+		return i * angleSlice;
+	});
+
+```
+
+***
+
+### fancy rounded strokes
+
+```javascript
+
+if (cfg.roundStrokes) {
+	radarLine.interpolate('cardinal-closed');
+}
+
+```
+
+***
+
+### Create the blobs
+
+```javascript
+
+let blobWrapper = g.selectAll('.radarWrapper')
+	.data(data)
+	.enter().append('g')
+	.attr('class', 'radarWrapper');
+
+```
+
+***
+
+### Background of the blobs
+
+```javascript
+
+blobWrapper
+	.append('path')
+	.attr('class', 'radarArea')
+	.attr('d', (d, i) => {
+		return radarLine(d);
+	})
+	.style('fill', (d, i) => {
+		return cfg.color(i);
+	})
+	.style('fill-opacity', cfg.opacityArea)
+	.on('mouseover', function (d, i) {
+	//Dim all blobs
+	d3.selectAll(".radarArea")
+		.transition().duration(200)
+		.style("fill-opacity", 0.5);
+	//Bring back the hovered over blobx
+	d3.select(this)
+		.transition().duration(200)
+		.style("fill-opacity", 0.8);
+	})
+	.on('mouseout', function () {
+		//Bring back all blobs
+		d3.selectAll(".radarArea")
+			.transition().duration(200)
+			.style("fill-opacity", cfg.opacityArea);
+	});
+
+```
+
+***
+
+### Outerlines of the blobs
+
+```javascript
+
+blobWrapper.append('path')
+	.attr('class', 'radarStroke')
+	.attr('d', (d, i) => {
+		return radarLine(d);
+	})
+	.style('stroke-width', cfg.strokeWidth + 'px')
+	.style('stroke', (d, i) => {
+		return cfg.color(i);
+	})
+	.style('fill', 'none')
+	.style('filter', 'url(#glow)');
+
+```
+
+***
+
+### Append the circles
+
+```javascript
+
+blobWrapper.selectAll('.radarCircle')
+	.data((d, i) =>  {
+		return d;
+	})
+	.enter().append('circle')
+	.attr('class', 'radarCircle')
+	.attr('r', cfg.dotRadius)
+	.attr('cx', (d, i) =>  {
+		return rScale(d.value) * Math.cos(angleSlice * i - Math.PI / 2);
+	})
+	.attr('cy', (d, i) =>  {
+		return rScale(d.value) * Math.sin(angleSlice * i - Math.PI / 2);
+	})
+	.style('fill', (d, i, j) =>  {
+		return cfg.color(j);
+	})
+	.style('fill-opacity', 0.8);
 
 ```
