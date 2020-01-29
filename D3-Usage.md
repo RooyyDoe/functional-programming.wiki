@@ -86,6 +86,8 @@ For my project I wanted to get into the library and change things from there. On
 
 ### Changes in the code of Nadieh Bremer
 
+Because I wanted to understand the library of Nadieh Bremer I needed to strip it down and build it up again on my own way. Of course a lot of her code is stil being used but I have edited and removed some code that I did not really need or couldn't figure out what it did.
+
 **Styling options in the radarChart.js (Props)** 
 
 ```javascript
