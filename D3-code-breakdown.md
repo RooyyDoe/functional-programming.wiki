@@ -33,18 +33,31 @@ export default function RadarChart(id, data) {
 
 ```
 > w: Gives the width of the circle
+
 > h: Gives the Height of the circle
+
 > margin: The margins of the SVG
+
 > levels: How many levels or inner circles should there be drawn
+
 > maxValue: value of the biggest circle in the radarChart
+
 > labelFactor: How much further than the radius of the outer circle the labels should be placed
+
 > wrapWidth: The number of pixels after which a label needs to be given a new line
+
 > opacityArea: The opacity of the area of the blob
+
 > dotRadius: The size of the colored circles of each blob
+
 > opacityCircles: The opacity of the circles of each blob
+
 > strokeWidth: The width of the stroke around each blob
+
 > roundStrokes: determines whether the blobs have sharp corners or smooth/round corners (False/True)
+
 > color: Color function that decides what color each blob will have
+
 ```
 
 </details>
@@ -122,8 +135,11 @@ let allAxis = (data[0].map( (i) => {
 
 ```
 > total: Looks how many Axis there are in the data and puts it back into `total`
+
 > radius: Calculates the radius of the outermost circle of the visualization
+
 > Format: gives the percentage format.
+
 > angleSlice: Calculates the width in radians of each "slice"
 ```
 
@@ -362,8 +378,11 @@ let axis = axisGrid.selectAll('.axis')
 <summary> create axis </summary>
 
 > `.data(allAxis)` selects all the axis that are given data that is delivered to d3.
+
 > `.enter()` gets all the 19 data array items en loops through them
+
 > `.append('g')` It appends a g element to every item that is in the array.
+
 > `.attr('class', 'axis');` It gives every `g` element a `axis` class.
 
 
@@ -396,15 +415,21 @@ axis.append('line')
 <summary> add lines </summary>
 
 > `.attr('x1', 0)` The first coordinate will be calculated (left horizontal)
+
 > `.attr('y1', 0)` the second coordinate will be calculated (left vertical)
+
 > `.attr('x2', (d, i) => {}` the third coordinate will be calculated
+
 > `.attr('y2', (d, i) => {}` the fourth coordinate will be calculated
 
 These 4 coordinates will make a square together. now you can draw a line between x1 & y1 and x2 & y2 this is the way all the lines will get drawn in the HTML.
 
 > `.attr('class', 'line')` Every line get a class `line`
+
 > `.style('stroke', '#B0B4C1')` Every line will be colored.
+
 > `.style('stroke-width', '1px');` Every line will be 1px.
+
 </details>
 
 ***
@@ -435,10 +460,15 @@ axis.append('text')
 <summary> axis labels </summary>
 
 > `.attr('class', 'legend')` Every text element gets the class legend
+
 > `.style('font-size', '11px')` Every text element has a `font-size` of 11px
+
 > `.attr('text-anchor', 'middle')` Every text element will be aligned in the middle
+
 > `.attr('x', (d, i) => {}` x attribute, this determines how much space the labels are removed from the center point on the x-axis (horizontal offset)
+
 > `.attr('y', (d, i) => {}` y attribute, this determines how much space the labels are removed from the center point on the y-axis (vertical offset)
+
 > `.text((d) =>  {}` This gives the values to the labels (So all the main categories)
 
 </details>
@@ -486,7 +516,7 @@ if (cfg.roundStrokes) {
 
 ### Create the blobs
 
-
+In this part of the code the blobs are created that will be shown inside the radarChart. every group with the class `radarWrapper` is selected (They are not made yet)
 
 ```javascript
 
@@ -497,9 +527,22 @@ let blobWrapper = g.selectAll('.radarWrapper')
 
 ```
 
+<details> 
+<summary> create the blobs </summary>
+
+> `.data(data)` binding the data.
+
+> `.enter().append('g')` loops over all the data-points and append a group to it.
+
+> `.attr('class', 'radarWrapper');` gives every `g` element a class `radarWrapper`
+
+</details>
+
 ***
 
 ### Background of the blobs
+
+In this part of the code the blobs will get a background and you will be able to hover over the blobs and it will highlight the blob that you are hovering over.
 
 ```javascript
 
@@ -532,9 +575,61 @@ blobWrapper
 
 ```
 
+<details> 
+<summary> background blobs</summary>
+
+```javascript
+
+> `.append('path')` This is adding a path in the HTML
+
+> `.attr('class', 'radarArea')` Adds a class `radarArea` to every blobWrapper
+
+> `.attr('d', (d, i) => {}` Will give all the SVG coordinates so that the blob background can be created.
+
+> `.style('fill', (d, i) => {}` Gives every blob an unique color out of `d3.scale.category10()` in the props. This is a ColorScheme, there is also a possibility to create ur own when you give through the options as a parameter.
+
+blobWrapper
+	.append('path')
+	.attr('class', 'radarArea')
+	.attr('d', (d, i) => {
+		return radarLine(d);
+	})
+	.style('fill', (d, i) => {
+		return cfg.color(i);
+	})
+	.style('fill-opacity', cfg.opacityArea)
+
+```
+
+This eventListener is added to the mouse interaction. It will highlight the blob when you hover over it with the mouse. This wil happen in a transition(animation) that will change the `opacity` of the blob. this activity will happen when you do `mouseover`, `mouseout`
+
+```javascript
+
+.on('mouseover', function (d, i) {
+//Dim all blobs
+d3.selectAll(".radarArea")
+	.transition().duration(200)
+	.style("fill-opacity", 0.5);
+//Bring back the hovered over blobx
+d3.select(this)
+	.transition().duration(200)
+	.style("fill-opacity", 0.8);
+})
+.on('mouseout', function () {
+	//Bring back all blobs
+	d3.selectAll(".radarArea")
+		.transition().duration(200)
+		.style("fill-opacity", cfg.opacityArea);
+});
+```
+
+</details>
+
 ***
 
 ### Outerlines of the blobs
+
+This part of the code will create the outer lines of the blobs. 
 
 ```javascript
 
@@ -551,6 +646,23 @@ blobWrapper.append('path')
 	.style('filter', 'url(#glow)');
 
 ```
+
+<details> 
+<summary> outer lines </summary>
+
+> `.attr('class', 'radarStroke')` Adds a class `radarStroke` to every `path` element
+
+> `.attr('d', (d, i) => {}`adds a data attribute to the `path` elements this calls the value `radarLine()`
+
+> `.style('stroke-width', cfg.strokeWidth + 'px')` Adds how many pixels the lines are of the blob
+
+> `.style('stroke', (d, i) => {}` makes the stroke the same color as the inside of the blob.
+
+> `.style('fill', 'none')` Ensures that the outlines of the blobs have no fill
+
+> `.style('filter', 'url(#glow)');` Gives all the outlines a glow filter.
+
+</details>
 
 ***
 
