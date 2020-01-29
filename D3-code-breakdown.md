@@ -2,61 +2,132 @@
 
 I am using the library that [Nadieh Bremer](https://bl.ocks.org/nbremer) made for a radar chart. This library is also redesigned through the same person that made it. she wanted to redesign one of her first made d3 libraries and that is the [exact](http://bl.ocks.org/nbremer/21746a9668ffdf6d8242) one I am going to use for my visualization. I will breakdown her code in this file.
 
+***
+
 ### Props of the ```radarChart function()```
 
-This are the main props that are used in the radarChart function. You can change the different elements that are declared here. It is mostly styling and editing for example the witdh and height of the circle. All these props are coming back later in the function when they get used.
+This are the main props that are used in the radarChart function. You can change the different elements that are declared here. It is mostly styling and editing for example the witdh and height of the circle. All these props are coming back later in the d3 function when they get used.
+
+```javascript
+export default function RadarChart(id, data) {
+   let cfg = {
+	w: 1200, 
+	h: 520, 
+	margin: { top: 40, right: 40, bottom: 40, left: 40 }, 
+	levels: 4, 
+	maxValue: .75, 
+	labelFactor: 1.1, 
+	wrapWidth: 60, 
+	opacityArea: 0.3,
+	dotRadius: 3, 
+	opacityCircles: .7, 
+	strokeWidth: 2, 
+	roundStrokes: false, 
+	color: d3.scale.category10() 
+};
+
+```
+<details> 
+<summary> CFG Object</summary>
+
+
+```
+> w: Gives the width of the circle
+> h: Gives the Height of the circle
+> margin: The margins of the SVG
+> levels: How many levels or inner circles should there be drawn
+> maxValue: value of the biggest circle in the radarChart
+> labelFactor: How much further than the radius of the outer circle the labels should be placed
+> wrapWidth: The number of pixels after which a label needs to be given a new line
+> opacityArea: The opacity of the area of the blob
+> dotRadius: The size of the colored circles of each blob
+> opacityCircles: The opacity of the circles of each blob
+> strokeWidth: The width of the stroke around each blob
+> roundStrokes: determines whether the blobs have sharp corners or smooth/round corners (False/True)
+> color: Color function that decides what color each blob will have
+```
+
+</details>
+
+***
+
+### `maxValue` of the visualization
+
+This part of the code will calculate the `maxValue` of the data that has been given through. In my data there is one record that has a way bigger percentage than all the other ones and this is giving the radarChart a big spike on one side this is why the radarChart don't looks that good.
 
 ```javascript
 
-function RadarChart(id, data, options) {
-	var cfg = {
-	 w: 600,		//Width of the circle
-	 h: 600,		//Height of the circle
-	 margin: {top: 20, right: 20, bottom: 20, left: 20}, //The margins of the SVG
-	 levels: 3,		//How many levels or inner circles should there be drawn
-	 maxValue: 0, 		//What is the value that the biggest circle will represent
-	 labelFactor: 1.25, 	//How much farther than the radius of the outer circle should the labels be placed
-	 wrapWidth: 60, 	//The number of pixels after which a label needs to be given a new line
-	 opacityArea: 0.35, 	//The opacity of the area of the blob
-	 dotRadius: 4, 		//The size of the colored circles of each blog
-	 opacityCircles: 0.1, 	//The opacity of the circles of each blob
-	 strokeWidth: 2, 	//The width of the stroke around each blob
-	 roundStrokes: false,	//If true the area and stroke will follow a round path (cardinal-closed)
-	 color: d3.scale.category10()	//Color function
-	};
+let maxValue = Math.max(cfg.maxValue, d3.max(data, (i) => {
+	return d3.max(i.map((o) => {
+		return o.value;
+	}));
+}));
 
 ```
 
-Puts all the options into the ```cfg``` variable. The options will be declared in the function in my ```main.js``` and then will passed through to this ```if``` function. 
+<details> 
+<summary> maxValue</summary>
+
+in the `cfg` object there is a variable `maxValue` that has the value `0`
+
+`let maxValue = Math.max(cfg.maxValue, d3.max(data, (i) => {}`
+
+A variable maxValue will be made, and the value will be decided by the function. `Math.max()` is used to get the highest value and returns this. it looks what the value is of `cfg.maxValue` and this is `0` so it has to calculate what the highest value is for this they use the `d3.max` method. 
+
+```
+return d3.max(i.map((o) => {
+	return o.value;
+}));
+```
+
+In this part of the code the max value of the data will be calculated and put into new `array` by `.map()` this value will get `returned` back to the function and `Math.max()` will look what value is the highest of the two values. But this will be the `o.value`, because the standard value of maxValue is `0` so everything that is higher will get picked before the standard value will. Unless there is no value at all but then there is no visualization as well.
+
+The biggest value in the data is: **0.4842694561989119**
+
+So the biggest circle of the radarChart will start at 48% +/-
+
+
+</details>
+
+***
+
+### All the Axis out of the data
+
+this piece of code will get all the axis names out of the data and returns them in the variable `allAxis`. It creates a new array with all the names of the categories in it.
 
 ```javascript
 
-  if('undefined' !== typeof options){
-    for(var i in options){
-       if('undefined' !== typeof options[i]){ cfg[i] = options[i]; }
-  }
-}
+let allAxis = (data[0].map( (i) => {
+	return i.axis;
+})),
+	total = allAxis.length,
+	radius = Math.min(cfg.w / 2, cfg.h / 2), 
+	Format = d3.format('%'), 
+	angleSlice = Math.PI * 2 / total; 
 
 ```
 
-This piece of code will look if the value that has been given is bigger than the ```maxValue``` so if the value out of ur data is more than ```0.5``` it will automatically make this higher. This is also declared in the ```main.js``` file and given through with radarChartOptions. 
+<details> 
+<summary> allAxis</summary>
 
-```javascript
-
-        var maxValue = Math.max(cfg.maxValue, d3.max(data, function(i){return d3.max(i.map(function(o){return o.value;}))}));
-		
-	var allAxis = (data[0].map(function(i, j){return i.axis})),	//Names of each axis
-		total = allAxis.length,					//The number of different axes
-		radius = Math.min(cfg.w/2, cfg.h/2), 	//Radius of the outermost circle
-		Format = d3.format('%'),			 	//Percentage formatting
-		angleSlice = Math.PI * 2 / total;		//The width in radians of each "slice"
-	
-	//Scale for the radius
-	var rScale = d3.scale.linear()
-		.range([0, radius])
-		.domain([0, maxValue]);
+Looks into the first record of the data to find all the Axis and then returns them in the variable `allAxis` that can be re-used in other parts of the code. the `.map()` makes a new `array` with all the axis in it.
 
 ```
+let allAxis = (data[0].map( (i) => {
+	return i.axis;
+}))
+```
+
+**Props**
+
+```
+> total: Looks how many Axis there are in the data and puts it back into `total`
+> radius: Calculates the radius of the outermost circle of the visualization
+> Format: gives the percentage format.
+> angleSlice: Calculates the width in radians of each "slice"
+```
+
+</details>
 
 ### Create the container SVG and g
 
