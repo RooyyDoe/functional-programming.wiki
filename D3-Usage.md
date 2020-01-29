@@ -53,7 +53,7 @@ As the code above here you need to have one main `array` with objects into it. T
 
 After all the cleaning functions have cleaned en transformed the data it will most likely look like this:
 
-
+<img width="653" alt="Schermafdruk 2020-01-29 12 17 18" src="https://user-images.githubusercontent.com/40355914/73352406-557a7000-4291-11ea-959d-ebb37ccfa940.png">
 
 
 ### Insert data into `D3.js`
