@@ -373,6 +373,8 @@ let axis = axisGrid.selectAll('.axis')
 
 ### Add Lines
 
+A `line` element is added to each axis in the HTML.
+
 ```javascript
 
 axis.append('line')
@@ -390,9 +392,26 @@ axis.append('line')
 
 ```
 
+<details> 
+<summary> add lines </summary>
+
+> `.attr('x1', 0)` The first coordinate will be calculated (left horizontal)
+> `.attr('y1', 0)` the second coordinate will be calculated (left vertical)
+> `.attr('x2', (d, i) => {}` the third coordinate will be calculated
+> `.attr('y2', (d, i) => {}` the fourth coordinate will be calculated
+
+These 4 coordinates will make a square together. now you can draw a line between x1 & y1 and x2 & y2 this is the way all the lines will get drawn in the HTML.
+
+> `.attr('class', 'line')` Every line get a class `line`
+> `.style('stroke', '#B0B4C1')` Every line will be colored.
+> `.style('stroke-width', '1px');` Every line will be 1px.
+</details>
+
 ***
 
 ### Labels for all the axis
+
+Every as gets a `text` element that will be shown in HTML. these will be all the main category names from the data.
 
 ```javascript
 
@@ -412,9 +431,23 @@ axis.append('text')
 
 ```
 
+<details> 
+<summary> axis labels </summary>
+
+> `.attr('class', 'legend')` Every text element gets the class legend
+> `.style('font-size', '11px')` Every text element has a `font-size` of 11px
+> `.attr('text-anchor', 'middle')` Every text element will be aligned in the middle
+> `.attr('x', (d, i) => {}` x attribute, this determines how much space the labels are removed from the center point on the x-axis (horizontal offset)
+> `.attr('y', (d, i) => {}` y attribute, this determines how much space the labels are removed from the center point on the y-axis (vertical offset)
+> `.text((d) =>  {}` This gives the values to the labels (So all the main categories)
+
+</details>
+
 ***
 
 ### Radial line
+
+In this part of the code is we have selected a `svg` element and used the method `radial()` on it to create a line.
 
 ```javascript
 
@@ -429,9 +462,17 @@ let radarLine = d3.svg.line.radial()
 
 ```
 
+* `.interpolate('linear-closed')` calculates all the values between the data-points
+* `.radius((d) => {}` calculates all the coordinates through calculating the radius
+* `.angle((d, i) => {}` calculates all the points through calculating the angle.
+
+The `radius` & `angle` will decide where the data-point will be in the visualization. these coordinates will be used in `interpolate()` and then all the points will be calculated. and if all the points are calculated there will be lines drawn. these will function like a border for the blob.
+
 ***
 
 ### fancy rounded strokes
+
+There is an option to turn on rounded lines for the blobs. When this is turned on it will work exactly als the code above here and it will run `interpolate()` again but this time with `cardinal-closed` as argument, this will give the lines of the blobs small curves instead of angular points.
 
 ```javascript
 
@@ -444,6 +485,8 @@ if (cfg.roundStrokes) {
 ***
 
 ### Create the blobs
+
+
 
 ```javascript
 
